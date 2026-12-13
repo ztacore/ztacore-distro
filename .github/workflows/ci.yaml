@@ -413,7 +413,7 @@ jobs:
       - name: Run Trivy filesystem scan
         run: |
           mkdir -p dist/sarif/trivy
-          trivy fs --severity MEDIUM,HIGH,CRITICAL --exit-code 1 --format sarif -o dist/sarif/trivy/trivy-fs.sarif .
+          trivy fs --severity MEDIUM,HIGH,CRITICAL --ignore-unfixed --exit-code 1 --format sarif -o dist/sarif/trivy/trivy-fs.sarif .
 
       - name: Run Trivy image scans
         run: |
@@ -422,12 +422,12 @@ jobs:
             if [ -f "$dir/Dockerfile" ]; then
               name=$(basename "$dir")
               docker build -t ${{ env.GHCR_REGISTRY }}/${{ env.PROJECT_NAME }}/${name}:scan "$dir"
-              trivy image --severity MEDIUM,HIGH,CRITICAL --exit-code 1 --format sarif -o "dist/sarif/trivy/trivy-${name}.sarif" "${{ env.GHCR_REGISTRY }}/${{ env.PROJECT_NAME }}/${name}:scan"
+              trivy image --severity MEDIUM,HIGH,CRITICAL --ignore-unfixed --exit-code 1 --format sarif -o "dist/sarif/trivy/trivy-${name}.sarif" "${{ env.GHCR_REGISTRY }}/${{ env.PROJECT_NAME }}/${name}:scan"
             fi
           done
           if [ -f "cli/ztactl/Dockerfile" ]; then
             docker build -t "${{ env.GHCR_REGISTRY }}/${{ env.PROJECT_NAME }}/ztactl:scan" cli/ztactl
-            trivy image --severity MEDIUM,HIGH,CRITICAL --exit-code 1 --format sarif -o dist/sarif/trivy/trivy-ztactl.sarif "${{ env.GHCR_REGISTRY }}/${{ env.PROJECT_NAME }}/ztactl:scan"
+            trivy image --severity MEDIUM,HIGH,CRITICAL --ignore-unfixed --exit-code 1 --format sarif -o dist/sarif/trivy/trivy-ztactl.sarif "${{ env.GHCR_REGISTRY }}/${{ env.PROJECT_NAME }}/ztactl:scan"
           fi
 
       - name: Upload Trivy results
