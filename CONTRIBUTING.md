@@ -254,3 +254,7 @@ track.
 ---
 
 **Questions?** Open a GitHub Discussion or ask in Slack. We're here to help.
+
+## Contributor License Agreement (CLA)
+
+Contributions to this repository are subject to the project's [Contributor License Agreement](CLA.md). Corporate contributors must have an authorized representative complete the corporate CLA record before contributions are accepted.
