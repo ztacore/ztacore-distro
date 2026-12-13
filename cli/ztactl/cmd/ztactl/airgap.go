@@ -148,7 +148,31 @@ func verifyBundle(b *AirgapBundle, requireDigest bool) []string {
 
 var airgapCmd = &cobra.Command{
 	Use:   "airgap",
-	Short: "Air-gap deployment helpers (pull, verify, deploy)",
+	Short: "Air-gap deployment helpers (pull, verify, deploy, validate)",
+}
+
+var airgapValidateCmd = &cobra.Command{
+	Use:   "validate",
+	Short: "Validate an air-gap bundle manifest",
+	RunE: func(cmd *cobra.Command, _ []string) error {
+		cmd.SilenceUsage = true
+		bundlePath, _ := cmd.Flags().GetString("bundle")
+		if bundlePath == "" {
+			return fmt.Errorf("--bundle is required")
+		}
+		b, problems, err := loadAndValidateAirgapBundle(bundlePath)
+		if err != nil {
+			return err
+		}
+		if len(problems) > 0 {
+			for _, p := range problems {
+				fmt.Fprintf(os.Stderr, "validate: %s\n", p)
+			}
+			return fmt.Errorf("bundle validation failed (%d issue(s))", len(problems))
+		}
+		fmt.Printf("Bundle manifest valid: %s (version=%s images=%d)\n", bundlePath, b.Version, len(b.Images))
+		return nil
+	},
 }
 
 var airgapPullCmd = &cobra.Command{
@@ -343,7 +367,10 @@ func init() {
 	airgapDeployCmd.Flags().String("values", "", "Base values file")
 	airgapDeployCmd.Flags().Bool("dry-run", false, "Render without applying")
 
+	airgapValidateCmd.Flags().String("bundle", "", "Path to bundle manifest JSON")
+
 	airgapCmd.AddCommand(airgapPullCmd)
 	airgapCmd.AddCommand(airgapVerifyCmd)
 	airgapCmd.AddCommand(airgapDeployCmd)
+	airgapCmd.AddCommand(airgapValidateCmd)
 }

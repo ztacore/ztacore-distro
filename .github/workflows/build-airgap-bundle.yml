@@ -1,0 +1,63 @@
+name: Build Air-Gap Bundle
+
+on:
+  push:
+    tags:
+      - 'v*-gtm'
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  GO_VERSION: '1.26.12'
+
+jobs:
+  build-airgap-bundle:
+    name: Build Air-Gap Bundle
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+
+      - name: Resolve version
+        id: meta
+        run: |
+          VERSION="${GITHUB_REF_NAME:-dev}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Build CLI and operators
+        run: |
+          make build
+
+      - name: Package Helm chart
+        run: |
+          mkdir -p dist/airgap
+          helm package charts/ztacore -d dist/airgap
+
+      - name: Generate bundle manifest
+        run: |
+          mkdir -p dist/airgap
+          ./bin/ztactl bundle create --version "${{ steps.meta.outputs.version }}" --output dist/airgap/bundle.json
+
+      - name: Validate bundle manifest
+        run: |
+          ./bin/ztactl airgap validate --bundle dist/airgap/bundle.json
+
+      - name: Generate checksums
+        run: |
+          cd dist/airgap
+          sha256sum * > bundle-digest.txt
+
+      - name: Upload air-gap bundle artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: airgap-bundle-${{ steps.meta.outputs.version }}
+          path: dist/airgap/
