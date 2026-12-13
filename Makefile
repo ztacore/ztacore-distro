@@ -182,6 +182,11 @@ test-fips-scripts: ## Run FIPS script smoke tests
 	@python3 scripts/test-fips-evidence-report.py
 	@python3 scripts/test-fips-evidence-to-oscal.py
 
+.PHONY: deploy-fips
+deploy-fips: ## Deploy ZTA Core with FIPS values overlay (requires FIPS-capable cluster)
+	@echo "$(BLUE)Deploying ZTA Core (FIPS overlay)...$(NC)"
+	helm upgrade --install ztacore $(CHARTS_DIR) -n ztacore-system --create-namespace -f $(CHARTS_DIR)/values-fips.yaml
+
 .PHONY: build-fips-distroless
 build-fips-distroless: ## Build opt-in distroless-minimal FIPS-linked images
 	@for dir in $(OPERATORS_DIR)/*/; do \
