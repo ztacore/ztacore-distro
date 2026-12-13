@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -97,19 +98,18 @@ func imageSource(img BundleImage) string {
 }
 
 func imageTarget(img BundleImage, registry string) string {
-	name := img.Repository
 	parts := strings.Split(img.Repository, "/")
-	name = parts[len(parts)-1]
+	name := parts[len(parts)-1]
 	return strings.TrimRight(registry, "/") + "/" + name + ":" + img.Tag
 }
 
-func copyImage(src, dst string) (string, error) {
+func copyImage(ctx context.Context, src, dst string) (string, error) {
 	if _, err := exec.LookPath("crane"); err == nil {
-		out, err := exec.Command("crane", "copy", src, dst).CombinedOutput()
+		out, err := exec.CommandContext(ctx, "crane", "copy", src, dst).CombinedOutput()
 		return string(out), err
 	}
 	if _, err := exec.LookPath("skopeo"); err == nil {
-		out, err := exec.Command("skopeo", "copy", "docker://"+src, "docker://"+dst).CombinedOutput()
+		out, err := exec.CommandContext(ctx, "skopeo", "copy", "docker://"+src, "docker://"+dst).CombinedOutput()
 		return string(out), err
 	}
 	return "", fmt.Errorf("neither crane nor skopeo found in PATH; install one to copy images")
@@ -218,7 +218,7 @@ var airgapPullCmd = &cobra.Command{
 				_ = saveAirgapState(stateFile, st)
 				continue
 			}
-			msg, err := copyImage(src, dst)
+			msg, err := copyImage(cmd.Context(), src, dst)
 			if err != nil {
 				st.Items[key] = airgapStatus{Status: "failed", Target: dst, Message: strings.TrimSpace(msg + " " + err.Error()), UpdatedAt: time.Now().UTC().Format(time.RFC3339)}
 				_ = saveAirgapState(stateFile, st)
@@ -266,7 +266,7 @@ var airgapVerifyCmd = &cobra.Command{
 			for i, img := range b.Images {
 				ref := imageSource(img)
 				fmt.Printf("[%d/%d] cosign verify %s\n", i+1, len(b.Images), ref)
-				out, err := exec.Command("cosign", "verify", "--key", key, ref).CombinedOutput()
+				out, err := exec.CommandContext(cmd.Context(), "cosign", "verify", "--key", key, ref).CombinedOutput()
 				if err != nil {
 					return fmt.Errorf("cosign verify failed for %s: %s", ref, strings.TrimSpace(string(out)))
 				}
@@ -319,10 +319,11 @@ var airgapDeployCmd = &cobra.Command{
 			return err
 		}
 		defer func() { _ = os.Remove(tmp.Name()) }()
-		if _, err := tmp.Write(overrideBytes); err != nil {
+		if _, err = tmp.Write(overrideBytes); err != nil {
+			_ = tmp.Close()
 			return err
 		}
-		if err := tmp.Close(); err != nil {
+		if err = tmp.Close(); err != nil {
 			return err
 		}
 
@@ -338,7 +339,7 @@ var airgapDeployCmd = &cobra.Command{
 		}
 		fmt.Printf("Deploying from air-gap bundle %s (version=%s, images=%d)\n", bundlePath, b.Version, len(b.Images))
 		fmt.Printf("Running: helm %s\n", strings.Join(args, " "))
-		out, err := exec.Command("helm", args...).CombinedOutput()
+		out, err := exec.CommandContext(cmd.Context(), "helm", args...).CombinedOutput()
 		fmt.Print(string(out))
 		if err != nil {
 			return fmt.Errorf("helm deploy failed: %w", err)

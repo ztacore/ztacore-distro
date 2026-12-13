@@ -42,7 +42,7 @@ func TestAirgapStateResumeRoundTrip(t *testing.T) {
 		t.Fatal(err)
 	}
 	st.Items["ghcr.io/ztacore/ztactl:v0.2.0"] = airgapStatus{Status: "done", Target: "registry.local:5000/ztactl:v0.2.0"}
-	if err := saveAirgapState(statePath, st); err != nil {
+	if err = saveAirgapState(statePath, st); err != nil {
 		t.Fatal(err)
 	}
 	st2, err := loadAirgapState(statePath, "bundle.json", "registry.local:5000")

@@ -1,13 +1,19 @@
+<div align="center">
+
 # ZTA Core Distro
 
-Production-hardened Zero Trust distribution for DoD IL4/IL5 environments — workload identity, microsegmentation, policy enforcement, and compliance evidence in one version-pinned stack.
+**Production-hardened Zero Trust distribution for DoD IL4/IL5 — workload identity, microsegmentation, policy enforcement, and compliance evidence in one version-pinned stack.**
 
-<p>
-  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-22c55e.svg"></a>
-  <a href="VERSION"><img alt="Version" src="https://img.shields.io/badge/version-0.2.0--gtm-0ea5e9.svg"></a>
-  <a href="go.work"><img alt="Go" src="https://img.shields.io/badge/Go-1.26.12-00ADD8?logo=go&logoColor=white"></a>
-  <a href="charts/ztacore/Chart.yaml"><img alt="Kubernetes" src="https://img.shields.io/badge/Kubernetes-Helm%20chart-326CE5?logo=kubernetes&logoColor=white"></a>
-</p>
+[![License](https://img.shields.io/badge/License-Apache--2.0-22c55e.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-0.2.0--gtm-0ea5e9.svg)](VERSION)
+[![Go](https://img.shields.io/badge/Go-1.26.12-00ADD8?logo=go&logoColor=white)](go.work)
+[![Kubernetes](https://img.shields.io/badge/Kubernetes-Helm%20chart-326CE5?logo=kubernetes&logoColor=white)](charts/ztacore/Chart.yaml)
+
+[Quick Start](#quick-start) • [Deployment](#deployment-model) • [Compliance](#compliance--evidence) • [Docs](#documentation)
+
+</div>
+
+---
 
 ## Overview
 
