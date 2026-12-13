@@ -1,0 +1,62 @@
+name: SLSA Provenance
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-hashes:
+    name: Build release artifacts and hashes
+    runs-on: ubuntu-latest
+    outputs:
+      hashes: ${{ steps.hash.outputs.hashes }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+
+      - name: Build
+        run: make build
+
+      - name: Package chart
+        run: |
+          mkdir -p dist
+          helm package charts/ztacore -d dist
+
+      - name: Generate hashes
+        id: hash
+        run: |
+          cd dist
+          sha256sum * > ../checksums.txt 2>/dev/null || true
+          cd ..
+          # base64 subjects for slsa-github-generator
+          echo "hashes=$( (cd dist && sha256sum *) | base64 -w0 )" >> "$GITHUB_OUTPUT"
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-artifacts
+          path: |
+            dist/
+            checksums.txt
+
+  provenance:
+    name: Generate SLSA3 provenance
+    needs: [build-hashes]
+    permissions:
+      actions: read
+      id-token: write
+      contents: write
+    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.1.0
+    with:
+      base64-subjects: "${{ needs.build-hashes.outputs.hashes }}"
+      upload-assets: true
