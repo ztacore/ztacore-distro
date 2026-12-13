@@ -10,9 +10,13 @@ on:
 permissions:
   contents: read
   packages: write
+  id-token: write
 
 env:
   GO_VERSION: '1.26.12'
+  SYFT_VERSION: 'v1.48.0'
+  COSIGN_VERSION: 'v3.0.6'
+  GHCR_REGISTRY: ghcr.io/${{ github.repository_owner }}
 
 jobs:
   build-airgap-bundle:
@@ -51,10 +55,58 @@ jobs:
         run: |
           ./bin/ztactl airgap validate --bundle dist/airgap/bundle.json
 
+      - name: Install syft
+        run: |
+          ASSET="syft_${SYFT_VERSION#v}_linux_amd64.tar.gz"
+          curl -sSfL "https://github.com/anchore/syft/releases/download/${SYFT_VERSION}/${ASSET}" \
+            | tar -xz -C "$(go env GOPATH)/bin" syft
+          syft version | head -2
+
+      - name: Generate SBOMs
+        run: |
+          mkdir -p dist/airgap/sbom
+          CHART=$(ls -t dist/airgap/ztacore-*.tgz | head -n 1)
+          syft "$CHART" -o spdx-json > dist/airgap/sbom/bundle-chart.sbom.spdx.json
+          syft "$CHART" -o cyclonedx-json > dist/airgap/sbom/bundle-chart.sbom.cyclonedx.json
+
       - name: Generate checksums
         run: |
           cd dist/airgap
-          sha256sum * > bundle-digest.txt
+          sha256sum bundle.json $(find sbom -type f -printf '%P\n' | sed 's|^|sbom/|') > bundle-digest.txt
+          sha256sum *.tgz >> bundle-digest.txt
+
+      - name: Log in to GHCR
+        if: github.event_name == 'push'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push bundle manifest to GHCR (ORAS)
+        if: github.event_name == 'push'
+        run: |
+          go install oras.land/oras/cmd/oras@v1.2.0
+          REPO="${{ env.GHCR_REGISTRY }}/ztacore-airgap-bundle"
+          TAG="${{ steps.meta.outputs.version }}"
+          cd dist/airgap
+          oras push "${REPO}:${TAG}" \
+            --artifact-type application/vnd.ztacore.airgap.bundle.v1+json \
+            bundle.json:application/vnd.ztacore.bundle.manifest.v1+json \
+            bundle-digest.txt:text/plain \
+            sbom/bundle-chart.sbom.spdx.json:application/spdx+json \
+            sbom/bundle-chart.sbom.cyclonedx.json:application/vnd.cyclonedx+json
+
+      - name: Install cosign
+        if: github.event_name == 'push'
+        run: go install github.com/sigstore/cosign/v2/cmd/cosign@${{ env.COSIGN_VERSION }}
+
+      - name: Cosign sign bundle manifest
+        if: github.event_name == 'push'
+        run: |
+          REPO="${{ env.GHCR_REGISTRY }}/ztacore-airgap-bundle"
+          TAG="${{ steps.meta.outputs.version }}"
+          cosign sign --yes "${REPO}:${TAG}"
 
       - name: Upload air-gap bundle artifacts
         uses: actions/upload-artifact@v4
