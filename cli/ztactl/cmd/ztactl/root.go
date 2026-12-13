@@ -48,6 +48,7 @@ Examples:
 	rootCmd.AddCommand(complianceCmd)
 	rootCmd.AddCommand(spireCmd)
 	rootCmd.AddCommand(bundleCmd)
+	rootCmd.AddCommand(airgapCmd)
 	rootCmd.AddCommand(newFipsCmd())
 	rootCmd.AddCommand(newVersionCmd(version, commit, date, builtBy))
 
