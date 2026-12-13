@@ -1,0 +1,43 @@
+name: Iron Bank Sync (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to sync (e.g. v0.2.0-gtm)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  ib-sync:
+    name: Prepare Iron Bank sync payload
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+
+      - name: Build package
+        run: |
+          make build
+          bash scripts/ib-package.sh "${{ inputs.tag }}"
+
+      - name: Upload IB package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ib-submission-${{ inputs.tag }}
+          path: dist/ironbank/
+
+      # Placeholder: wire to Iron Bank webhook/API when credentials are available.
+      # - name: Notify Iron Bank
+      #   run: |
+      #     curl -X POST "$IB_WEBHOOK_URL" -H "Authorization: Bearer $IB_TOKEN" -d '{"tag":"${{ inputs.tag }}"}'

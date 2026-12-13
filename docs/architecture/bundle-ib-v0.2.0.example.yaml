@@ -1,0 +1,20 @@
+# Example Iron Bank air-gap bundle manifest (v0.2.0)
+# Registry refs point at Iron Bank (registry1.dso.mil) equivalents.
+# Replace digests with the approved Iron Bank image digests before use.
+version: "0.2.0"
+manifest: ztacore-airgap-bundle-ib
+images:
+  - repository: registry1.dso.mil/ironbank/opensource/ztacore/classification-labeler
+    tag: "0.2.0"
+    digest: "sha256:REPLACE_WITH_IB_DIGEST"
+  - repository: registry1.dso.mil/ironbank/opensource/ztacore/spire-trust-bundle-sync
+    tag: "0.2.0"
+    digest: "sha256:REPLACE_WITH_IB_DIGEST"
+  - repository: registry1.dso.mil/ironbank/opensource/ztacore/policy-evidence-collector
+    tag: "0.2.0"
+    digest: "sha256:REPLACE_WITH_IB_DIGEST"
+  - repository: registry1.dso.mil/ironbank/opensource/ztacore/ztactl
+    tag: "0.2.0"
+    digest: "sha256:REPLACE_WITH_IB_DIGEST"
+charts:
+  - charts/ztacore
