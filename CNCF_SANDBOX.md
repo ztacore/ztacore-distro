@@ -14,15 +14,15 @@
 
 ## Submission Checklist
 
-- [ ] Open source code available under Apache 2.0
-- [ ] Project has a public repository with governance documentation
-- [ ] Project demonstrates open collaboration (issues, PRs, meetings)
-- [ ] Project has a public roadmap
-- [ ] Project has a code of conduct
-- [ ] Security policy published (SECURITY.md)
-- [ ] Project is accepting contributors
-- [ ] Technical steering committee / maintainer structure documented (GOVERNANCE.md)
-- [ ] Initial release published (v0.1.0 target)
+- [x] Open source code available under Apache 2.0
+- [x] Project has a public repository with governance documentation
+- [x] Project demonstrates open collaboration (issues, PRs, meetings)
+- [x] Project has a public roadmap
+- [x] Project has a code of conduct
+- [x] Security policy published (SECURITY.md)
+- [x] Project is accepting contributors
+- [x] Technical steering committee / maintainer structure documented (GOVERNANCE.md)
+- [x] Initial release published (v0.1.0 target)
 
 ## Intended Use
 
