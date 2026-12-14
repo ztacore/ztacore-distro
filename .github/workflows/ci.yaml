@@ -513,7 +513,7 @@ jobs:
           for dir in operators/*/; do
             if [ -f "$dir/Dockerfile" ]; then
               name=$(basename "$dir")
-              image="${GHCR_REGISTRY}/${PROJECT_NAME}/${name}:latest"
+              image="${GHCR_REGISTRY}/${PROJECT_NAME}/${name}:0.2.0-gtm"
               docker build -t "$image" "$dir"
               kind load docker-image --name ztacore-ci "$image"
             fi
@@ -597,7 +597,7 @@ jobs:
           for dir in operators/*/; do
             if [ -f "$dir/Dockerfile" ]; then
               name=$(basename "$dir")
-              image="${GHCR_REGISTRY}/${PROJECT_NAME}/${name}:latest"
+              image="${GHCR_REGISTRY}/${PROJECT_NAME}/${name}:0.2.0-gtm"
               docker build -t "$image" "$dir"
               kind load docker-image --name ztacore-evidence "$image"
             fi
