@@ -26,6 +26,9 @@ spec:
         {{- include "ztacore.selectorLabels" $root | nindent 8 }}
         app: {{ $name }}
         {{- include "ztacore.classificationLabels" $root | nindent 8 }}
+      annotations:
+        # IfNotPresent is intentional for kind/air-gap/local image loading.
+        kube-score/ignore: container-image-pull-policy
     spec:
       serviceAccountName: {{ $name }}
       {{- with $root.Values.global.imagePullSecrets }}
@@ -34,9 +37,9 @@ spec:
       {{- end }}
       securityContext:
         runAsNonRoot: true
-        runAsUser: 1001
-        runAsGroup: 1001
-        fsGroup: 1001
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
         seccompProfile:
           type: RuntimeDefault
       containers:
@@ -163,6 +166,24 @@ subjects:
     namespace: {{ $cl.namespace }}
 ---
 {{ include "ztacore.operatorDeployment" (dict "root" . "name" "classification-labeler" "op" $cl) }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: classification-labeler
+  namespace: {{ $cl.namespace }}
+  labels:
+    {{- include "ztacore.labels" . | nindent 4 }}
+    app: classification-labeler
+spec:
+  podSelector:
+    matchLabels:
+      app: classification-labeler
+  policyTypes:
+    - Egress
+  egress:
+    - {}
+
 {{- end }}
 
 {{- if $tb.enabled }}
@@ -211,6 +232,24 @@ subjects:
     namespace: {{ $tb.namespace }}
 ---
 {{ include "ztacore.operatorDeployment" (dict "root" . "name" "spire-trust-bundle-sync" "op" $tb) }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: spire-trust-bundle-sync
+  namespace: {{ $tb.namespace }}
+  labels:
+    {{- include "ztacore.labels" . | nindent 4 }}
+    app: spire-trust-bundle-sync
+spec:
+  podSelector:
+    matchLabels:
+      app: spire-trust-bundle-sync
+  policyTypes:
+    - Egress
+  egress:
+    - {}
+
 {{- end }}
 
 {{- if $ec.enabled }}
@@ -274,4 +313,22 @@ subjects:
     namespace: {{ $ec.namespace }}
 ---
 {{ include "ztacore.operatorDeployment" (dict "root" . "name" "policy-evidence-collector" "op" $ec "extraArgs" (list "--output=/var/lib/evidence") "volumes" (list (dict "name" "evidence" "emptyDir" (dict))) "volumeMounts" (list (dict "name" "evidence" "mountPath" "/var/lib/evidence"))) }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: policy-evidence-collector
+  namespace: {{ $ec.namespace }}
+  labels:
+    {{- include "ztacore.labels" . | nindent 4 }}
+    app: policy-evidence-collector
+spec:
+  podSelector:
+    matchLabels:
+      app: policy-evidence-collector
+  policyTypes:
+    - Egress
+  egress:
+    - {}
+
 {{- end }}

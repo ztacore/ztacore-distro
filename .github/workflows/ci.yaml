@@ -464,7 +464,12 @@ jobs:
 
       - name: Run kube-score
         run: |
-          helm template test-release charts/ztacore --namespace ztacore | kube-score score - --output-format ci
+          # Score only first-party templates (subchart defaults are upstream-owned).
+          helm template test-release charts/ztacore --namespace ztacore \
+            -s templates/namespaces.yaml \
+            -s templates/operators.yaml \
+            -s templates/policyevidencecollector.yaml \
+            | kube-score score - --output-format ci
 
   integration:
     name: Integration Tests
