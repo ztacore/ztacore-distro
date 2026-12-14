@@ -261,15 +261,17 @@ operators:
     namespace: ztacore-system
     image:
       repository: "ghcr.io/ztacore/classification-labeler"
-      tag: "latest"
+      tag: "0.2.0-gtm"
       pullPolicy: IfNotPresent
     resources:
       limits:
         cpu: "250m"
         memory: "256Mi"
+        ephemeral-storage: "256Mi"
       requests:
         cpu: "50m"
         memory: "64Mi"
+        ephemeral-storage: "64Mi"
     # Webhook configuration
     webhook:
       enabled: true
@@ -282,15 +284,17 @@ operators:
     namespace: ztacore-system
     image:
       repository: "ghcr.io/ztacore/spire-trust-bundle-sync"
-      tag: "latest"
+      tag: "0.2.0-gtm"
       pullPolicy: IfNotPresent
     resources:
       limits:
         cpu: "250m"
         memory: "256Mi"
+        ephemeral-storage: "256Mi"
       requests:
         cpu: "50m"
         memory: "64Mi"
+        ephemeral-storage: "64Mi"
     # Sync interval
     syncInterval: "5m"
 
@@ -300,15 +304,17 @@ operators:
     namespace: ztacore-system
     image:
       repository: "ghcr.io/ztacore/policy-evidence-collector"
-      tag: "latest"
+      tag: "0.2.0-gtm"
       pullPolicy: IfNotPresent
     resources:
       limits:
         cpu: "500m"
         memory: "512Mi"
+        ephemeral-storage: "256Mi"
       requests:
         cpu: "100m"
         memory: "128Mi"
+        ephemeral-storage: "64Mi"
     # Collection interval
     collectionInterval: "1h"
     # Output ConfigMap name
