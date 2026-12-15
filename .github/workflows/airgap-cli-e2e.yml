@@ -1,0 +1,29 @@
+name: Airgap CLI E2E
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cli/ztactl/cmd/ztactl/airgap*.go"
+      - "scripts/test-airgap-cli-e2e.sh"
+      - ".github/workflows/airgap-cli-e2e.yml"
+  pull_request:
+    paths:
+      - "cli/ztactl/cmd/ztactl/airgap*.go"
+      - "scripts/test-airgap-cli-e2e.sh"
+      - ".github/workflows/airgap-cli-e2e.yml"
+  workflow_dispatch:
+
+jobs:
+  airgap-cli-e2e:
+    name: Airgap CLI E2E (local registry)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Install skopeo
+        run: sudo apt-get update && sudo apt-get install -y skopeo
+      - name: Run airgap CLI e2e
+        run: bash scripts/test-airgap-cli-e2e.sh
