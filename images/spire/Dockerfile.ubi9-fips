@@ -1,0 +1,29 @@
+# SPIRE (server/agent) FIPS-oriented build scaffold (issue #6, #41)
+# Upstream: https://github.com/spiffe/spire  appVersion: 1.7.2 (chart spire-0.13.0)
+#
+# Build (example):
+#   docker build --build-arg SPIRE_VERSION=v1.7.2 --build-arg GOFIPS140=v1.26.0 \
+#     -f images/spire/Dockerfile.ubi9-fips -t ztacore/spire-server-fips:v1.7.2 .
+#
+# NOTE: Scaffold only. Requires upstream source fetch + build/smoke validation.
+
+ARG GO_VERSION=1.26
+ARG UBI_VERSION=9
+FROM registry.access.redhat.com/ubi9/go-toolset:${GO_VERSION} AS builder
+ARG SPIRE_VERSION=v1.7.2
+ARG GOFIPS140=v1.26.0
+ENV GOFIPS140=${GOFIPS140}
+USER 0
+RUN dnf -y install git make && dnf clean all
+WORKDIR /src
+RUN git clone --depth 1 --branch "${SPIRE_VERSION}" https://github.com/spiffe/spire.git .
+# Build server+agent (upstream Makefile targets may vary by version; adjust as needed)
+RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/spire-server ./cmd/spire-server && \
+    CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/spire-agent ./cmd/spire-agent
+
+FROM registry.access.redhat.com/ubi9/ubi-minimal:${UBI_VERSION}
+RUN microdnf -y update && microdnf -y install ca-certificates && microdnf clean all
+COPY --from=builder /out/spire-server /usr/local/bin/spire-server
+COPY --from=builder /out/spire-agent /usr/local/bin/spire-agent
+USER 65532:65532
+ENTRYPOINT ["/usr/local/bin/spire-server"]

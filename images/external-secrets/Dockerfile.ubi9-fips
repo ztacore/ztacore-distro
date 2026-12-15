@@ -1,0 +1,28 @@
+# external-secrets FIPS-oriented build scaffold (issue #12, #41)
+# Upstream: https://github.com/external-secrets/external-secrets  appVersion: v2.15.0
+# Images: external-secrets, webhook, cert-controller
+#
+# Build (example):
+#   docker build --build-arg EXTERNAL_SECRETS_VERSION=v2.15.0 --build-arg GOFIPS140=v1.26.0 \
+#     --build-arg COMPONENT=external-secrets \
+#     -f images/external-secrets/Dockerfile.ubi9-fips -t ztacore/external-secrets-fips:v2.15.0 .
+
+ARG GO_VERSION=1.26
+ARG UBI_VERSION=9
+FROM registry.access.redhat.com/ubi9/go-toolset:${GO_VERSION} AS builder
+ARG EXTERNAL_SECRETS_VERSION=v2.15.0
+ARG COMPONENT=external-secrets
+ARG GOFIPS140=v1.26.0
+ENV GOFIPS140=${GOFIPS140}
+USER 0
+RUN dnf -y install git make && dnf clean all
+WORKDIR /src
+RUN git clone --depth 1 --branch "${EXTERNAL_SECRETS_VERSION}" https://github.com/external-secrets/external-secrets.git .
+# Upstream binary paths may differ; adjust per component (main/controller/webhook/certcontroller).
+RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/app ./...
+
+FROM registry.access.redhat.com/ubi9/ubi-minimal:${UBI_VERSION}
+RUN microdnf -y update && microdnf -y install ca-certificates && microdnf clean all
+COPY --from=builder /out/app /app
+USER 65532:65532
+ENTRYPOINT ["/app"]
