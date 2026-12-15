@@ -1,0 +1,29 @@
+# cert-manager FIPS-oriented build scaffold (issue #11, #41)
+# Upstream: https://github.com/cert-manager/cert-manager  appVersion: v1.21.3
+# Images: controller, webhook, cainjector (acmesolver also exists upstream)
+#
+# Build (example):
+#   docker build --build-arg CERT_MANAGER_VERSION=v1.21.3 --build-arg GOFIPS140=v1.26.0 \
+#     --build-arg COMPONENT=controller \
+#     -f images/cert-manager/Dockerfile.ubi9-fips -t ztacore/cert-manager-controller-fips:v1.21.3 .
+
+ARG GO_VERSION=1.26
+ARG UBI_VERSION=9
+FROM registry.access.redhat.com/ubi9/go-toolset:${GO_VERSION} AS builder
+ARG CERT_MANAGER_VERSION=v1.21.3
+ARG COMPONENT=controller
+ARG GOFIPS140=v1.26.0
+ENV GOFIPS140=${GOFIPS140}
+USER 0
+RUN dnf -y install git make && dnf clean all
+WORKDIR /src
+RUN git clone --depth 1 --branch "${CERT_MANAGER_VERSION}" https://github.com/cert-manager/cert-manager.git .
+# cert-manager uses bazel/make in some flows; direct go build is a scaffold starting point.
+RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/app ./cmd/${COMPONENT}
+
+FROM registry.access.redhat.com/ubi9/ubi-minimal:${UBI_VERSION}
+ARG COMPONENT=controller
+RUN microdnf -y update && microdnf -y install ca-certificates && microdnf clean all
+COPY --from=builder /out/app /app
+USER 65532:65532
+ENTRYPOINT ["/app"]

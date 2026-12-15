@@ -1,0 +1,17 @@
+# Cilium FIPS-oriented build scaffold (issue #7, #42)
+# Upstream: https://github.com/cilium/cilium  appVersion: 1.20.5
+#
+# IMPORTANT: Cilium is not a simple Go-only build. It includes eBPF/C datapath
+# components, LLVM/clang toolchain requirements, and (for FIPS) BoringSSL-linked
+# crypto paths (see issue #42). This file is a scaffold placeholder; a production
+# Iron Bank/FIPS build must follow upstream Cilium build images/toolchains.
+#
+# Expected output images (upstream): cilium/cilium, cilium/operator-generic, etc.
+
+ARG UBI_VERSION=9
+FROM registry.access.redhat.com/ubi9/ubi-minimal:${UBI_VERSION} AS base
+RUN microdnf -y update && microdnf -y install ca-certificates && microdnf clean all
+# TODO: replace with upstream Cilium builder stages (BPF toolchain + Go + BoringSSL/FIPS config)
+# and copy built artifacts for cilium-agent/operator.
+USER 65532:65532
+CMD ["echo","Cilium FIPS scaffold - replace with upstream build stages (see #7/#42)"]

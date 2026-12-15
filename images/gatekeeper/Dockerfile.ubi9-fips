@@ -1,0 +1,24 @@
+# Gatekeeper (OPA) FIPS-oriented build scaffold (issue #8, #41)
+# Upstream: https://github.com/open-policy-agent/gatekeeper  appVersion: v3.23.1
+#
+# Build (example):
+#   docker build --build-arg GATEKEEPER_VERSION=v3.23.1 --build-arg GOFIPS140=v1.26.0 \
+#     -f images/gatekeeper/Dockerfile.ubi9-fips -t ztacore/gatekeeper-fips:v3.23.1 .
+
+ARG GO_VERSION=1.26
+ARG UBI_VERSION=9
+FROM registry.access.redhat.com/ubi9/go-toolset:${GO_VERSION} AS builder
+ARG GATEKEEPER_VERSION=v3.23.1
+ARG GOFIPS140=v1.26.0
+ENV GOFIPS140=${GOFIPS140}
+USER 0
+RUN dnf -y install git make && dnf clean all
+WORKDIR /src
+RUN git clone --depth 1 --branch "${GATEKEEPER_VERSION}" https://github.com/open-policy-agent/gatekeeper.git .
+RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/manager ./main.go
+
+FROM registry.access.redhat.com/ubi9/ubi-minimal:${UBI_VERSION}
+RUN microdnf -y update && microdnf -y install ca-certificates && microdnf clean all
+COPY --from=builder /out/manager /manager
+USER 65532:65532
+ENTRYPOINT ["/manager"]
