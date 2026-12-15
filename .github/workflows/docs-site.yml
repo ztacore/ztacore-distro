@@ -1,4 +1,4 @@
-name: Docs Site
+name: Docs Site (ztacore.io fallback)
 
 on:
   push:
@@ -36,6 +36,9 @@ jobs:
         run: npm install
 
       - name: Build
+        env:
+          SITE_URL: https://ztacore.io
+          BASE_URL: /
         run: npm run build
 
       - name: Upload build artifact
@@ -46,10 +49,9 @@ jobs:
 
       - name: Deploy to Cloudflare Pages
         if: ${{ github.event_name != 'pull_request' && env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != '' && env.CLOUDFLARE_PAGES_PROJECT != '' }}
-        uses: cloudflare/pages-action@v1
+        uses: cloudflare/wrangler-action@v3
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: ${{ secrets.CLOUDFLARE_PAGES_PROJECT }}
-          directory: website/build
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          apiToken: ${{ env.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ env.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy build --project-name=${{ env.CLOUDFLARE_PAGES_PROJECT }}
+          workingDirectory: website
