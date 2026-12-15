@@ -1,6 +1,7 @@
 # ZTA Core Docs Site
 
-Docusaurus site for <https://ztacore.io>. Canonical docs live in `../docs/`.
+Docusaurus site. Primary URL: <https://ztacore.github.io/ztacore-distro/>
+(fallback/custom domain: `https://ztacore.io` when purchased). Canonical docs live in `../docs/`.
 
 ## Local dev
 
@@ -18,9 +19,16 @@ npm run build
 npm run serve
 ```
 
-## Deploy
+## Deploy (primary): GitHub Pages
 
-GitHub Actions workflow `.github/workflows/docs-site.yml` builds on push and deploys to
+`.github/workflows/docs-site-gh-pages.yml` builds and deploys to GitHub Pages at
+`https://ztacore.github.io/ztacore-distro/`.
+
+GitHub Pages is enabled for this repo (Source: GitHub Actions).
+
+## Deploy (fallback): cloudflare Pages / ztacore.io
+
+`.github/workflows/docs-site.yml` builds for `https://ztacore.io` and deploys to
 cloudflare Pages when these repo secrets are set:
 
 -   `CLOUDFLARE_API_TOKEN`
@@ -28,12 +36,5 @@ cloudflare Pages when these repo secrets are set:
 -   `CLOUDFLARE_PAGES_PROJECT` (cloudflare Pages project name)
 
 Custom domain `ztacore.io` must be configured in cloudflare Pages.
-
-## GitHub Pages fallback
-
-`.github/workflows/docs-site-gh-pages.yml` builds and deploys to GitHub Pages at
-`https://ztacore.github.io/ztacore-distro/`.
-
-Enable GitHub Pages (Source: GitHub Actions) in repo settings to activate it.
 
 For a custom base URL, set `SITE_URL` and `BASE_URL` when building.
