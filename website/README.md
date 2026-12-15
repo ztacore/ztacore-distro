@@ -27,3 +27,10 @@ GitHub Actions workflow `.github/workflows/docs-site.yml` builds on push and dep
 - `CLOUDFLARE_PAGES_PROJECT` (Cloudflare Pages project name)
 
 Custom domain `ztacore.io` must be configured in Cloudflare Pages.
+
+## GitHub Pages fallback
+
+`.github/workflows/docs-site-gh-pages.yml` builds and deploys to GitHub Pages at `https://ztacore.github.io/ztacore-distro/`.
+Enable GitHub Pages (Source: GitHub Actions) in repo settings to activate it.
+
+For a custom base URL, set `SITE_URL` and `BASE_URL` when building.
