@@ -26,15 +26,15 @@ npm run serve
 
 GitHub Pages is enabled for this repo (Source: GitHub Actions).
 
-## Deploy (fallback): cloudflare Pages / ztacore.io
+## Deploy (fallback): Cloudflare Pages / ztacore.io
 
 `.github/workflows/docs-site.yml` builds for `https://ztacore.io` and deploys to
-cloudflare Pages when these repo secrets are set:
+Cloudflare Pages when these repo secrets are set:
 
 -   `CLOUDFLARE_API_TOKEN`
 -   `CLOUDFLARE_ACCOUNT_ID`
--   `CLOUDFLARE_PAGES_PROJECT` (cloudflare Pages project name)
+-   `CLOUDFLARE_PAGES_PROJECT` (Cloudflare Pages project name)
 
-Custom domain `ztacore.io` must be configured in cloudflare Pages.
+Custom domain `ztacore.io` must be configured in Cloudflare Pages.
 
 For a custom base URL, set `SITE_URL` and `BASE_URL` when building.

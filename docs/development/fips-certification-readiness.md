@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This runbook summarizes the gated path from the current readiness-evidence state to a third-party FIPS 140-3 validation engagement. It does not certify the system, claim CAVP results, lab validation, or a complete-system FIPS claim. See the [certification readiness design](../superpowers/specs/2026-12-08-fips-certification-readiness-design.md) and [progress summary](fips-progress.md).
+This runbook summarizes the gated path from the current readiness-evidence state to a third-party FIPS 140-3 validation engagement. It does not certify the system, claim CAVP results, lab validation, or a complete-system FIPS claim. See the [progress summary](fips-progress.md) for current readiness status.
 
 ## Gates
 
