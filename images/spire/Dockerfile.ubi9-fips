@@ -1,0 +1,30 @@
+# SPIRE (server/agent/oidc-discovery-provider) FIPS-oriented build scaffold (issue #6, #41)
+# Upstream: https://github.com/spiffe/spire  appVersion: 1.7.2 (chart spire-0.13.0)
+#
+# Build (example):
+#   docker build --build-arg SPIRE_VERSION=v1.7.2 --build-arg GOFIPS140=v1.26.0 \
+#     -f images/spire/Dockerfile.ubi9-fips -t ztacore/spire-server-fips:v1.7.2 .
+#
+# NOTE: Scaffold only. Requires upstream source fetch + build/smoke validation.
+
+ARG GO_VERSION=1.26
+ARG UBI_VERSION=latest
+FROM golang:${GO_VERSION}-bookworm AS builder
+ARG SPIRE_VERSION=v1.7.2
+ARG GOFIPS140=v1.26.0
+ENV GOFIPS140=${GOFIPS140}
+RUN apt-get update && apt-get install -y --no-install-recommends git make ca-certificates && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+RUN git clone --depth 1 --branch "${SPIRE_VERSION}" https://github.com/spiffe/spire.git .
+# Build server + agent + oidc-discovery-provider (upstream paths for v1.7.2).
+RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/spire-server ./cmd/spire-server && \
+    CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/spire-agent ./cmd/spire-agent && \
+    CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/oidc-discovery-provider ./support/oidc-discovery-provider
+
+FROM registry.access.redhat.com/ubi9/ubi-minimal:${UBI_VERSION}
+RUN microdnf -y update && microdnf -y install ca-certificates && microdnf clean all
+COPY --from=builder --chmod=0755 /out/spire-server /usr/local/bin/spire-server
+COPY --from=builder --chmod=0755 /out/spire-agent /usr/local/bin/spire-agent
+COPY --from=builder --chmod=0755 /out/oidc-discovery-provider /usr/local/bin/oidc-discovery-provider
+USER 65532:65532
+ENTRYPOINT ["/usr/local/bin/spire-server"]

@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Create a local kind cluster and (optionally) a local registry for air-gap testing.
+# Create a local kind cluster and a local registry for air-gap testing.
 # This provides a disconnected-style test environment scaffold.
 #
 # Usage:
-#   scripts/airgap-kind-setup.sh            # create cluster + registry
+#   scripts/airgap-kind-setup.sh                 # create cluster + registry
 #   REGISTRY_PORT=5001 scripts/airgap-kind-setup.sh
+#   scripts/airgap-kind-disconnect.sh            # apply best-effort no-internet isolation to nodes
+#   scripts/airgap-kind-disconnect.sh --undo     # remove isolation
 
 CLUSTER_NAME="${CLUSTER_NAME:-ztacore-airgap}"
 REGISTRY_NAME="${REGISTRY_NAME:-ztacore-registry}"
