@@ -15,7 +15,7 @@ cluster smoke/scan evidence.
 | Gatekeeper | v3.23.1 | #8/#43 | ✅ built + `--help` smoke (manager) |
 | Cedar sidecar | (repo) | #9 | repo Dockerfile already distroless static |
 | ZTA operators | (repo) | #10 | distroless Dockerfiles present |
-| cert-manager (controller/webhook/cainjector/acmesolver/startupapicheck) | v1.21.3 | #11 | ✅ controller built+smoke; others: build pending/variant |
+| cert-manager (controller/webhook/cainjector/acmesolver/startupapicheck) | v1.21.3 | #11 | ✅ all 5 images built+smoke (`--help`): controller, webhook, cainjector, acmesolver, startupapicheck |
 | external-secrets | v2.15.0 | #12 | ✅ controller/root binary built+smoke |
 
 ## Iron Bank-approved base guidance (scope)
