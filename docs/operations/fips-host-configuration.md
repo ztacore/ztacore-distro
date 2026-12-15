@@ -14,7 +14,7 @@ Regenerate the GRUB configuration with the distribution's tool (for example `gru
 
 ## 2. OpenSSL FIPS provider (FP-17)
 
-Copy [the example config](../examples/fips/openssl.cnf.example) to the host's OpenSSL configuration path. It contains:
+Copy [the example config](https://github.com/ztacore/ztacore-distro/blob/main/docs/examples/fips/openssl.cnf.example) to the host's OpenSSL configuration path. It contains:
 
 - `.include /etc/ssl/fipsmodule.cnf`
 - `openssl_conf = openssl_init`

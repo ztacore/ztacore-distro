@@ -5,17 +5,47 @@ const root = path.resolve(import.meta.dirname, '..', '..');
 const srcDocs = path.join(root, 'docs');
 const dstDocs = path.join(root, 'website', 'docs');
 
+// Exclude internal/non-product docs from the public site.
+const EXCLUDE_DIRS = new Set(['plans', 'examples', 'superpowers']);
+const EXCLUDE_FILES = new Set([
+  'cncf-letter-of-support-template.md',
+  'cncf-toc-demo-outline.md',
+  'cncf-sandbox-qa.md',
+]);
+
 function rmrf(p) { fs.rmSync(p, {recursive: true, force: true}); }
 function ensureDir(p) { fs.mkdirSync(p, {recursive: true}); }
 
 function copyDir(src, dst) {
   ensureDir(dst);
   for (const entry of fs.readdirSync(src, {withFileTypes: true})) {
+    if (entry.isDirectory() && EXCLUDE_DIRS.has(entry.name)) continue;
+    if (entry.isFile() && EXCLUDE_FILES.has(entry.name)) continue;
     const s = path.join(src, entry.name);
     const d = path.join(dst, entry.name);
     if (entry.isDirectory()) copyDir(s, d);
     else if (entry.isFile()) fs.copyFileSync(s, d);
   }
+}
+
+function rewriteIntroLinks(body) {
+  const repo = 'https://github.com/ztacore/ztacore-distro/blob/main';
+  const replacements = [
+    ['](docs/architecture/)', '](architecture/data-flows.md)'],
+    ['](docs/operations/)', '](operations/fips-deployment-guide.md)'],
+    ['](docs/development/fips-build.md)', '](development/fips-build.md)'],
+    ['](docs/development/fips-progress.md)', '](development/fips-progress.md)'],
+    ['](docs/operations/fips-deployment-guide.md)', '](operations/fips-deployment-guide.md)'],
+    ['](docs/operations/air-gap-deployment.md)', '](operations/air-gap-deployment.md)'],
+    ['](CNCF_SANDBOX_APPLICATION.md)', `](${repo}/CNCF_SANDBOX_APPLICATION.md)`],
+    ['](CONTRIBUTING.md)', `](${repo}/CONTRIBUTING.md)`],
+    ['](SECURITY.md)', `](${repo}/SECURITY.md)`],
+    ['](GOVERNANCE.md)', `](${repo}/GOVERNANCE.md)`],
+    ['](LICENSE)', `](${repo}/LICENSE)`],
+  ];
+  let out = body;
+  for (const [from, to] of replacements) out = out.split(from).join(to);
+  return out;
 }
 
 rmrf(dstDocs);
@@ -33,6 +63,12 @@ if (overviewIdx !== -1) {
 // Remove HTML alignment block if still present at top
 body = body.replace(/<!--.*?-->\s*/s, '');
 body = body.replace(/<div align="center">[\s\S]*?<\/div>\s*/m, '');
+
+// The README "Documentation" section duplicates the site nav; drop it on the docs site.
+body = body.replace(/\n## Documentation\n[\s\S]*?(?=\n## License\n)/m, '\n');
+
+// Rewrite repo-root links to docs-site routes / GitHub URLs.
+body = rewriteIntroLinks(body);
 
 const intro = `---\nslug: /\ntitle: Introduction\nsidebar_position: 1\n---\n\n${body.trim()}\n`;
 fs.writeFileSync(path.join(dstDocs, 'intro.md'), intro);

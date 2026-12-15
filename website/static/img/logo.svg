@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="ZTA Core">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#58a6ff"/>
+      <stop offset="100%" stop-color="#1f6feb"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 4 L56 14 V30c0 14.5-10.2 24.8-24 30C18.2 54.8 8 44.5 8 30V14L32 4Z" fill="url(#g)"/>
+  <path d="M32 10 L50 17.5V30c0 11.2-7.6 19.4-18 24-10.4-4.6-18-12.8-18-24V17.5L32 10Z" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+  <path d="M24 31.5l5.2 5.2L40.5 25.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="34" r="13" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+</svg>
