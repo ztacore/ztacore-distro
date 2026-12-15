@@ -103,13 +103,23 @@ func imageTarget(img BundleImage, registry string) string {
 	return strings.TrimRight(registry, "/") + "/" + name + ":" + img.Tag
 }
 
-func copyImage(ctx context.Context, src, dst string) (string, error) {
+func copyImage(ctx context.Context, src, dst string, insecure bool) (string, error) {
 	if _, err := exec.LookPath("crane"); err == nil {
-		out, err := exec.CommandContext(ctx, "crane", "copy", src, dst).CombinedOutput()
+		args := []string{"copy"}
+		if insecure {
+			args = append(args, "--insecure")
+		}
+		args = append(args, src, dst)
+		out, err := exec.CommandContext(ctx, "crane", args...).CombinedOutput()
 		return string(out), err
 	}
 	if _, err := exec.LookPath("skopeo"); err == nil {
-		out, err := exec.CommandContext(ctx, "skopeo", "copy", "docker://"+src, "docker://"+dst).CombinedOutput()
+		args := []string{"copy"}
+		if insecure {
+			args = append(args, "--src-tls-verify=false", "--dest-tls-verify=false")
+		}
+		args = append(args, "docker://"+src, "docker://"+dst)
+		out, err := exec.CommandContext(ctx, "skopeo", args...).CombinedOutput()
 		return string(out), err
 	}
 	return "", fmt.Errorf("neither crane nor skopeo found in PATH; install one to copy images")
@@ -185,6 +195,7 @@ var airgapPullCmd = &cobra.Command{
 		stateFile, _ := cmd.Flags().GetString("state-file")
 		resume, _ := cmd.Flags().GetBool("resume")
 		dryRun, _ := cmd.Flags().GetBool("dry-run")
+		insecure, _ := cmd.Flags().GetBool("insecure")
 		if bundlePath == "" || registry == "" {
 			return fmt.Errorf("--bundle and --to-registry are required")
 		}
@@ -218,7 +229,7 @@ var airgapPullCmd = &cobra.Command{
 				_ = saveAirgapState(stateFile, st)
 				continue
 			}
-			msg, err := copyImage(cmd.Context(), src, dst)
+			msg, err := copyImage(cmd.Context(), src, dst, insecure)
 			if err != nil {
 				st.Items[key] = airgapStatus{Status: "failed", Target: dst, Message: strings.TrimSpace(msg + " " + err.Error()), UpdatedAt: time.Now().UTC().Format(time.RFC3339)}
 				_ = saveAirgapState(stateFile, st)
@@ -354,6 +365,7 @@ func init() {
 	airgapPullCmd.Flags().String("state-file", "", "State file for progress/resume (default: temp file per bundle)")
 	airgapPullCmd.Flags().Bool("resume", false, "Resume from previous state, skipping completed images")
 	airgapPullCmd.Flags().Bool("dry-run", false, "Record planned actions without copying")
+	airgapPullCmd.Flags().Bool("insecure", false, "Allow insecure (HTTP) registry transport for local/disconnected registries")
 
 	airgapVerifyCmd.Flags().String("bundle", "", "Path to bundle manifest JSON")
 	airgapVerifyCmd.Flags().Bool("require-digest", false, "Require sha256 digest for every image")
