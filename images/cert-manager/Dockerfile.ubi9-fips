@@ -18,7 +18,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends git make ca-cer
 WORKDIR /src
 RUN git clone --depth 1 --branch "${CERT_MANAGER_VERSION}" https://github.com/cert-manager/cert-manager.git .
 # cert-manager cmd components are separate modules in v1.x; build from component dir.
-RUN cd "cmd/${COMPONENT}" && CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/app .
+WORKDIR /src/cmd/${COMPONENT}
+RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/app .
 
 FROM registry.access.redhat.com/ubi9/ubi-minimal:${UBI_VERSION}
 ARG COMPONENT=controller
