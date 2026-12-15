@@ -15,9 +15,9 @@ ENV GOFIPS140=${GOFIPS140}
 ENV GOTOOLCHAIN=auto
 RUN apt-get update && apt-get install -y --no-install-recommends git make ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
-RUN git clone --depth 1 --branch "${EXTERNAL_SECRETS_VERSION}" https://github.com/external-secrets/external-secrets.git .
 # v2.x controller binary is built from repo root (package main). esoctl is ./cmd/esoctl.
-RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/app ${BUILD_TARGET}
+RUN git clone --depth 1 --branch "${EXTERNAL_SECRETS_VERSION}" https://github.com/external-secrets/external-secrets.git . \
+    && CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/app ${BUILD_TARGET}
 
 FROM registry.access.redhat.com/ubi9/ubi-minimal:${UBI_VERSION}
 RUN microdnf -y update && microdnf -y install ca-certificates && microdnf clean all

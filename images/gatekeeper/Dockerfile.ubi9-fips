@@ -13,8 +13,8 @@ ARG GOFIPS140=v1.26.0
 ENV GOFIPS140=${GOFIPS140}
 RUN apt-get update && apt-get install -y --no-install-recommends git make ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
-RUN git clone --depth 1 --branch "${GATEKEEPER_VERSION}" https://github.com/open-policy-agent/gatekeeper.git .
-RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/manager ./main.go
+RUN git clone --depth 1 --branch "${GATEKEEPER_VERSION}" https://github.com/open-policy-agent/gatekeeper.git . \
+    && CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/manager ./main.go
 
 FROM registry.access.redhat.com/ubi9/ubi-minimal:${UBI_VERSION}
 RUN microdnf -y update && microdnf -y install ca-certificates && microdnf clean all
