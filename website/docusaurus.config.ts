@@ -76,7 +76,7 @@ const config: Config = {
       title: 'ZTA Core',
       logo: {
         alt: 'ZTA Core logo',
-        src: 'img/logo.svg',
+        src: 'img/favicon.svg',
         width: 32,
         height: 32,
       },
