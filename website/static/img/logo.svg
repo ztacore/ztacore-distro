@@ -1,12 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="ZTA Core">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#58a6ff"/>
       <stop offset="100%" stop-color="#1f6feb"/>
     </linearGradient>
   </defs>
-  <path d="M32 4 L56 14 V30c0 14.5-10.2 24.8-24 30C18.2 54.8 8 44.5 8 30V14L32 4Z" fill="url(#g)"/>
-  <path d="M32 10 L50 17.5V30c0 11.2-7.6 19.4-18 24-10.4-4.6-18-12.8-18-24V17.5L32 10Z" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
-  <path d="M24 31.5l5.2 5.2L40.5 25.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="32" cy="34" r="13" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+  <path d="M32 4C36 4 40 5.4 43.5 8L51 12.5C54 14.5 55 17.5 55 21V30C55 41 45.5 51 37 56.5L32 58L27 56.5C18.5 51 9 41 9 30V21C9 17.5 10 14.5 13 12.5L20.5 8C24 5.4 28 4 32 4Z" fill="url(#blue)"/>
+  <path d="M32 8C35.5 8 39 9.3 42 11.5L48 15C50.5 16.6 51.3 19 51.3 21.5V29.5C51.3 39 42.8 48.5 33.5 54.2L32 55L30.5 54.2C21.2 48.5 12.7 39 12.7 29.5V21.5C12.7 19 13.5 16.6 16 15L22 11.5C25 9.3 28.5 8 32 8Z" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.1"/>
+  <g fill="#eaf2ff">
+    <rect x="22" y="15.5" width="20" height="6" rx="3"/>
+    <rect x="15" y="24.5" width="34" height="8" rx="4"/>
+    <rect x="22" y="37" width="20" height="6" rx="3"/>
+  </g>
+  <rect x="28.5" y="16" width="5" height="5" rx="1" fill="url(#blue)"/>
+  <path d="M32 23.5L37 27.2V33.8L32 37.5L27 33.8V27.2Z" fill="#1f9e9e" stroke="#0b2b45" stroke-width="0.8" stroke-linejoin="round"/>
 </svg>
