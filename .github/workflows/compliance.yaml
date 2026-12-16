@@ -10,6 +10,7 @@ on:
       - 'charts/ztacore/**'
       - 'operators/**'
       - 'compliance/**'
+      - 'manifests/compliance/**'
       - '.github/workflows/compliance.yaml'
   pull_request:
     branches: [main]
