@@ -45,6 +45,27 @@ const components = [
   },
 ];
 
+const startPaths = [
+  {
+    title: 'Evaluating the platform',
+    description: 'Understand the architecture, trust boundaries, and threat model before you deploy.',
+    link: '/docs/architecture/data-flows',
+    label: 'Read the architecture',
+  },
+  {
+    title: 'Operating disconnected',
+    description: 'Build, validate, and deploy an air-gap bundle for environments without direct registry access.',
+    link: '/docs/operations/air-gap-deployment',
+    label: 'Open the air-gap runbook',
+  },
+  {
+    title: 'Meeting FIPS / IL4-IL5',
+    description: 'See the FIPS build path, deployment overlays, and readiness evidence for controlled environments.',
+    link: '/docs/development/fips-progress',
+    label: 'Check FIPS status',
+  },
+];
+
 const quickStart = `git clone https://github.com/ztacore/ztacore-distro.git
 cd ztacore-distro
 make demo`;
@@ -121,6 +142,28 @@ export default function Home(): JSX.Element {
 
         <section className={clsx(styles.section, styles.sectionAlt)}>
           <div className="container">
+            <div className={styles.sectionHeader}>
+              <Heading as="h2">Start by path</Heading>
+              <p className={styles.sectionLead}>
+                Pick the entry point that matches your situation, then go deeper from there.
+              </p>
+            </div>
+            <div className="row">
+              {startPaths.map((p) => (
+                <div className="col col--4" key={p.title}>
+                  <div className={styles.startCard}>
+                    <Heading as="h3" className={styles.startTitle}>{p.title}</Heading>
+                    <p className={styles.startBody}>{p.description}</p>
+                    <Link className={styles.startLink} to={p.link}>{p.label} →</Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <div className="container">
             <div className="row">
               <div className="col col--6">
                 <Heading as="h2">Run the local demo</Heading>
@@ -128,6 +171,11 @@ export default function Home(): JSX.Element {
                   The demo creates a kind cluster, installs the ZTA Core chart, deploys sample workloads, and runs
                   verification checks.
                 </p>
+                <ul className={styles.checkList}>
+                  <li>A kind cluster with the ZTA Core chart installed.</li>
+                  <li>Sample workloads that exercise identity, policy, and evidence paths.</li>
+                  <li>Verification checks that fail the demo if the stack is unhealthy.</li>
+                </ul>
                 <CodeBlock language="bash">{quickStart}</CodeBlock>
                 <p className={styles.note}>
                   For production and disconnected environments, see the{' '}
@@ -156,7 +204,7 @@ export default function Home(): JSX.Element {
           </div>
         </section>
 
-        <section className={styles.section}>
+        <section className={clsx(styles.section, styles.sectionAlt)}>
           <div className="container">
             <div className={styles.ctaBox}>
               <div>

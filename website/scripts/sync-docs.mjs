@@ -70,6 +70,16 @@ body = body.replace(/\n## Documentation\n[\s\S]*?(?=\n## License\n)/m, '\n');
 // Rewrite repo-root links to docs-site routes / GitHub URLs.
 body = rewriteIntroLinks(body);
 
+// Give the docs landing page an explicit entry point alongside the README content.
+const startHere = `## Where to start
+
+- **Evaluating the platform:** [Architecture and data flows](architecture/data-flows.md) · [Threat model](architecture/threat-model.md)
+- **Running disconnected:** [Air-gap deployment](operations/air-gap-deployment.md)
+- **Meeting FIPS / IL4-IL5:** [FIPS status](development/fips-progress.md) · [FIPS deployment guide](operations/fips-deployment-guide.md)
+
+`;
+body = body.replace('## Overview', `${startHere}## Overview`);
+
 const intro = `---\nslug: /\ntitle: Introduction\nsidebar_position: 1\n---\n\n${body.trim()}\n`;
 fs.writeFileSync(path.join(dstDocs, 'intro.md'), intro);
 
