@@ -38,7 +38,7 @@ spec:
           containers:
             - name: oscal-refresh
               image: ghcr.io/ztacore/ztactl:0.2.0-gtm
-              imagePullPolicy: IfNotPresent
+              imagePullPolicy: Always
               command: ["ztactl", "evidence", "generate", "--output", "/data/oscal-evidence.json"]
               securityContext:
                 allowPrivilegeEscalation: false
