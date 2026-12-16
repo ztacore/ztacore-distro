@@ -10,7 +10,7 @@ const config: Config = {
   baseUrl: process.env.BASE_URL || '/ztacore-distro/',
   organizationName: 'ztacore',
   projectName: 'ztacore-distro',
-  trailingSlash: false,
+  trailingSlash: true,
   onBrokenLinks: 'throw',
   markdown: {
     format: 'detect',
@@ -24,6 +24,17 @@ const config: Config = {
     locales: ['en'],
   },
 
+  plugins: [
+    [
+      '@docusaurus/plugin-client-redirects',
+      {
+        redirects: [
+          {to: '/docs/', from: '/docs/introduction'},
+          {to: '/docs/', from: '/docs/intro'},
+        ],
+      },
+    ],
+  ],
   presets: [
     [
       'classic',
