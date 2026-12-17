@@ -1,10 +1,14 @@
 name: Project Automation
 
 # Keeps the P0 Market Readiness board's Status field in sync with issue lifecycle.
-# GitHub's built-in project workflows already handle "Item added to project" (Todo),
-# "Item closed" (Done), "Pull request merged" (Done) and sub-issue auto-add.
-# This workflow adds the missing "assigned -> In Progress" transition and makes
-# reopen/unassign deterministic.
+# GitHub's default GITHUB_TOKEN cannot access org-owned Projects v2; this workflow
+# requires a fine-grained PAT or GitHub App token with organization Projects
+# read/write. It deliberately fails clearly instead of falling back to an
+# unauthorized token (the previous 403 "Resource not accessible by integration").
+#
+# Required token: fine-grained PAT with Projects: read/write and org access, or a
+# GitHub App with organization projects read/write. Store it as ZTA_PROJECT_TOKEN
+# (org or repository secret, per your permissions model).
 
 on:
   issues:
@@ -14,25 +18,31 @@ on:
 permissions:
   contents: read
   issues: read
-  repository-projects: write
 
 jobs:
   sync-status:
     name: Sync issue status to P0 board
     runs-on: ubuntu-latest
     steps:
+      - name: Verify Projects token
+        env:
+          ZTA_PROJECT_TOKEN: ${{ secrets.ZTA_PROJECT_TOKEN }}
+        run: |
+          if [ -z "${ZTA_PROJECT_TOKEN:-}" ]; then
+            echo "::error::ZTA_PROJECT_TOKEN is not set. Configure a fine-grained PAT with Projects: read/write and org access, or a GitHub App with organization projects read/write. The default GITHUB_TOKEN cannot access org-owned Projects v2."
+            exit 1
+          fi
+
       - name: Update project item Status
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9.0.0
         with:
-          # Projects v2 APIs do not accept the default GITHUB_TOKEN in every org.
-          # Add a fine-grained PAT with "Projects: write" as ZTA_PROJECT_TOKEN;
-          # the fallback lets the workflow still parse and log a clear result.
-          github-token: ${{ secrets.ZTA_PROJECT_TOKEN || github.token }}
+          github-token: ${{ secrets.ZTA_PROJECT_TOKEN }}
           script: |
             const org = 'ztacore';
             const projectNumber = 1;
 
             // IDs from: gh api orgs/ztacore/projectsV2/1/fields
+            // REST requires integer IDs for field/option entries.
             const statusFieldId = 447959544;
             const statusOptions = {
               'Todo': 'f75ad846',
@@ -65,25 +75,48 @@ jobs:
               return;
             }
 
-            const items = await github.paginate(
-              'GET /orgs/{org}/projectsV2/{project_number}/items',
-              { org, project_number: projectNumber, per_page: 100 }
-            );
+            try {
+              await github.request('GET /orgs/{org}/projectsV2/{project_number}', {
+                org,
+                project_number: projectNumber,
+              });
+            } catch (error) {
+              core.setFailed(`Projects v2 preflight failed for project ${projectNumber}; check token permissions/project ID: ${error.message}`);
+              return;
+            }
+
+            let items;
+            try {
+              items = await github.paginate(
+                'GET /orgs/{org}/projectsV2/{project_number}/items',
+                { org, project_number: projectNumber, per_page: 100 }
+              );
+            } catch (error) {
+              core.setFailed(`Failed to list project items: ${error.message}`);
+              return;
+            }
+
             const item = items.find(i =>
               i.content_type === 'Issue' && i.content && i.content.number === issue.number
             );
             if (!item) {
-              core.info(`Issue #${issue.number} is not on the board yet; native workflow will add it.`);
+              core.info(`Issue #${issue.number} is not on the board yet; native workflow will add it. No status update performed.`);
               return;
             }
 
-            await github.request(
-              'PATCH /orgs/{org}/projectsV2/{project_number}/items/{item_id}',
-              {
-                org,
-                project_number: projectNumber,
-                item_id: item.id,
-                fields: [{ id: statusFieldId, value: statusOptions[target] }],
-              }
-            );
+            try {
+              await github.request(
+                'PATCH /orgs/{org}/projectsV2/{project_number}/items/{item_id}',
+                {
+                  org,
+                  project_number: projectNumber,
+                  item_id: item.id,
+                  fields: [{ id: statusFieldId, value: statusOptions[target] }],
+                }
+              );
+            } catch (error) {
+              core.setFailed(`Failed to update issue #${issue.number} Status to ${target}: ${error.message}`);
+              return;
+            }
+
             core.info(`Issue #${issue.number}: Status -> ${target}`);

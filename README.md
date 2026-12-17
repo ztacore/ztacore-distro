@@ -31,6 +31,15 @@ ZTA Core Distro packages the core building blocks of a Zero Trust architecture i
 The goal is to reduce bespoke integration work by shipping policy, deployment overlays, operators, and evidence
 tooling together.
 
+## Status and Claims
+
+-   Current release: `v0.2.0-gtm` (2026-12-11).
+-   FIPS 140-3 validation, CAVP/lab results, CNCF Sandbox acceptance, FedRAMP
+  authorization, Iron Bank approval, and production-customer status are **not**
+  claimed. A FIPS-enabled build is not FIPS 140-3 validation.
+-   See `docs/development/fips-progress.md`, `ROADMAP.md`, `SECURITY.md`, and
+  `CNCF_SANDBOX_APPLICATION.md` for evidence and boundaries.
+
 ## Quick Start
 
 ### Prerequisites
@@ -65,6 +74,11 @@ ztactl airgap validate --bundle dist/airgap/bundle.json
 ztactl airgap pull --bundle dist/airgap/bundle.json --to-registry <registry>
 ztactl airgap deploy --bundle dist/airgap/bundle.json --registry <registry>
 ```
+
+The disconnected path requires a complete bundle with image digests and a verified
+image mapping. Full cluster deploy and runtime policy enforcement are not claimed
+by this README; see `docs/operations/air-gap-deployment.md` and the air-gap
+issue status for current evidence/blockers.
 
 ## Deployment Model
 
