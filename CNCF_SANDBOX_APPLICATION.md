@@ -22,7 +22,7 @@ Replace unverified sections with reviewed evidence before any submission.
 | Mailing List | To be created/verified with CNCF |
 | Governance | GOVERNANCE.md, MAINTAINERS.md |
 | Code of Conduct | CONDUCT.md (CNCF Code of Conduct) |
-| Security Policy | SECURITY.md (private reporting must be enabled/verified; see that document) |
+| Security Policy | SECURITY.md (private vulnerability reporting enabled/verified 2026-12-17; see that document) |
 
 ## Submission Readiness (Honest Status)
 
@@ -33,7 +33,7 @@ Replace unverified sections with reviewed evidence before any submission.
 | Open collaboration (issues/PRs/meetings) | Implemented (repository activity) | Specific contributor/meeting metrics are intentionally not asserted; generate from GitHub at submission |
 | Public roadmap | Implemented | ROADMAP.md uses the evidence/status model |
 | Code of Conduct | Implemented | CONDUCT.md |
-| Security policy published | Partially implemented / verification needed | SECURITY.md repaired 2026-12-17; private reporting/advisory configuration must be enabled and verified; no invented contact |
+| Security policy published | Implemented | SECURITY.md repaired 2026-12-17; GitHub private vulnerability reporting enabled and verified via repository API on 2026-12-17; no invented contact |
 | Accepting contributors | Implemented | CONTRIBUTING.md |
 | Maintainer/TSC structure documented | Partially implemented | MAINTAINERS.md documents maintainers; TSC election is planned/blocked; no members/champions recorded here |
 | Initial release published | Implemented | v0.1.0/v0.1.6/v0.1.8/v0.2.0-gtm releases exist; latest v0.2.0-gtm |
@@ -84,7 +84,7 @@ are not asserted without comparative evidence.
 - Principles/roles/decision-making: `GOVERNANCE.md`.
 - CLA/conduct: `CLA.md`, `CONDUCT.md`, `CONTRIBUTING.md`.
 - Release cadence/semantic versioning: documented in the repository/roadmap.
-- Security disclosure: `SECURITY.md`; private reporting must be enabled/verified.
+- Security disclosure: `SECURITY.md`; GitHub private vulnerability reporting enabled and verified 2026-12-17.
 
 ## Security & Supply Chain
 

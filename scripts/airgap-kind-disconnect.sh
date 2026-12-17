@@ -8,7 +8,7 @@ set -euo pipefail
 # - local registry container on the kind docker network
 #
 # This is a TEST ENVIRONMENT control (not a production security boundary).
-# It mutates iptables inside kind node containers.
+# It mutates iptables/ip6tables inside kind node containers.
 #
 # Usage:
 #   scripts/airgap-kind-disconnect.sh [cluster-name]
@@ -37,10 +37,14 @@ apply_rules() {
   local node="$1"
   docker exec "$node" sh -c '
 set -e
-# Flush only our chain if rerun.
+# Flush only our chains if rerun.
 iptables -D OUTPUT -j ZTACORE_AIRGAP 2>/dev/null || true
 iptables -F ZTACORE_AIRGAP 2>/dev/null || true
 iptables -X ZTACORE_AIRGAP 2>/dev/null || true
+ip6tables -D OUTPUT -j ZTACORE_AIRGAP_V6 2>/dev/null || true
+ip6tables -F ZTACORE_AIRGAP_V6 2>/dev/null || true
+ip6tables -X ZTACORE_AIRGAP_V6 2>/dev/null || true
+# IPv4 chain
 iptables -N ZTACORE_AIRGAP
 # Allow established + loopback + cluster/internal ranges.
 iptables -A ZTACORE_AIRGAP -m conntrack --ctstate ESTABLISHED,RELATED -j RETURN
@@ -49,10 +53,19 @@ iptables -A ZTACORE_AIRGAP -d 10.0.0.0/8 -j RETURN
 iptables -A ZTACORE_AIRGAP -d 172.16.0.0/12 -j RETURN
 iptables -A ZTACORE_AIRGAP -d 192.168.0.0/16 -j RETURN
 iptables -A ZTACORE_AIRGAP -d 127.0.0.0/8 -j RETURN
-# Allow DNS to in-cluster DNS only (blocked to public by CIDR rules above unless internal).
 # Drop everything else (external internet).
 iptables -A ZTACORE_AIRGAP -j DROP
 iptables -I OUTPUT 1 -j ZTACORE_AIRGAP
+# IPv6 chain (blocks IPv6-only lookups such as example.com resolving to 2606:4700:10::/32).
+ip6tables -N ZTACORE_AIRGAP_V6
+ip6tables -A ZTACORE_AIRGAP_V6 -m conntrack --ctstate ESTABLISHED,RELATED -j RETURN
+ip6tables -A ZTACORE_AIRGAP_V6 -o lo -j RETURN
+ip6tables -A ZTACORE_AIRGAP_V6 -d fc00::/7 -j RETURN      # unique local addresses
+ip6tables -A ZTACORE_AIRGAP_V6 -d fe80::/10 -j RETURN     # link-local
+ip6tables -A ZTACORE_AIRGAP_V6 -d ::1/128 -j RETURN       # loopback
+# Drop all other IPv6.
+ip6tables -A ZTACORE_AIRGAP_V6 -j DROP
+ip6tables -I OUTPUT 1 -j ZTACORE_AIRGAP_V6
 '
 }
 
@@ -62,6 +75,9 @@ undo_rules() {
 iptables -D OUTPUT -j ZTACORE_AIRGAP 2>/dev/null || true
 iptables -F ZTACORE_AIRGAP 2>/dev/null || true
 iptables -X ZTACORE_AIRGAP 2>/dev/null || true
+ip6tables -D OUTPUT -j ZTACORE_AIRGAP_V6 2>/dev/null || true
+ip6tables -F ZTACORE_AIRGAP_V6 2>/dev/null || true
+ip6tables -X ZTACORE_AIRGAP_V6 2>/dev/null || true
 ' || true
 }
 
@@ -83,3 +99,4 @@ fi
 echo "Air-gap isolation applied for cluster '$CLUSTER_NAME'."
 echo "Verify (should fail): docker exec \$(kind get nodes --name $CLUSTER_NAME | head -1) curl -m 3 -sS https://example.com"
 echo "Verify (should work): kubectl --context kind-$CLUSTER_NAME get ns"
+echo "Note: both iptables (IPv4) and ip6tables (IPv6) rules are applied."
