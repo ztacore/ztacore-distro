@@ -9,6 +9,13 @@ set -euo pipefail
 #   REGISTRY_PORT=5001 scripts/airgap-kind-setup.sh
 #   scripts/airgap-kind-disconnect.sh            # apply best-effort no-internet isolation to nodes
 #   scripts/airgap-kind-disconnect.sh --undo     # remove isolation
+#
+# Images must be loaded into kind with `kind load docker-image --name
+# "$CLUSTER_NAME" <image>` rather than via a containerd registry mirror:
+# kindest/node v1.35.0 ships containerd v2.2.1, which rejects inline
+# [plugins."io.containerd.grpc.v1.cri"].registry.mirrors
+# ("mirrors cannot be set when config_path is provided") and fails to expose
+# the CRI v1 RuntimeService, breaking kubelet.
 
 CLUSTER_NAME="${CLUSTER_NAME:-ztacore-airgap}"
 REGISTRY_NAME="${REGISTRY_NAME:-ztacore-registry}"
@@ -30,25 +37,17 @@ else
   echo "registry $REGISTRY_NAME already running"
 fi
 
-# Create kind cluster with local registry config.
+# Create kind cluster (no containerd registry-mirror patch: containerd v2.2.1
+# rejects inline mirrors and fails to load the CRI v1 RuntimeService).
 if ! kind get clusters | grep -qx "$CLUSTER_NAME"; then
-  cat <<EOF | kind create cluster --name "$CLUSTER_NAME" --config=-
-kind: Cluster
-apiVersion: kind.x-k8s.io/v1alpha4
-containerdConfigPatches:
-- |-
-  [plugins."io.containerd.grpc.v1.cri".registry.mirrors."localhost:${REGISTRY_PORT}"]
-    endpoint = ["http://${REGISTRY_NAME}:5000"]
-EOF
+  kind create cluster --name "$CLUSTER_NAME" --wait 120s
 else
   echo "kind cluster $CLUSTER_NAME already exists"
-fi
-
-# Connect registry to kind network if needed.
-if [ "$(docker inspect -f='{{json .NetworkSettings.Networks.kind}}' "$REGISTRY_NAME")" = "null" ]; then
-  docker network connect kind "$REGISTRY_NAME" || true
 fi
 
 echo "Air-gap test environment ready."
 echo "  cluster:  $CLUSTER_NAME"
 echo "  registry: localhost:${REGISTRY_PORT}"
+echo
+echo "Load images into kind with:"
+echo "  kind load docker-image --name $CLUSTER_NAME <image>"
