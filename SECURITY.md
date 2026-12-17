@@ -117,16 +117,22 @@ For current/future releases produced by `release.yaml` in
 cosign verify \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
   --certificate-identity-regexp '^https://github.com/ztacore/ztacore-distro/\.github/workflows/release\.yaml@refs/(tags/v.*|heads/main)$' \
-  ghcr.io/ztacore/ztacore/ztacore:0.2.0-gtm
+  ghcr.io/ztacore/ztacore:0.2.0-gtm
 
 # Container images
 for component in classification-labeler spire-trust-bundle-sync policy-evidence-collector ztactl; do
   cosign verify \
     --certificate-oidc-issuer https://token.actions.githubusercontent.com \
     --certificate-identity-regexp '^https://github.com/ztacore/ztacore-distro/\.github/workflows/release\.yaml@refs/(tags/v.*|heads/main)$' \
-    "ghcr.io/ztacore/ztacore/${component}:0.2.0-gtm"
+    "ghcr.io/ztacore/${component}:0.2.0-gtm"
 done
 ```
+
+The `v0.2.0-gtm` release also publishes `ztacore-0.2.0-gtm.tgz`, SPDX/CycloneDX
+SBOMs, and binary archives. Private GHCR package manifests returned `DENIED`
+without credentials, and unpublished/wrong names returned `MANIFEST_UNKNOWN` or
+`NAME_UNKNOWN`; authenticate before verifying and treat `MANIFEST_UNKNOWN` as
+"not published under that name", not as a signature failure.
 
 For published v0.2.0-gtm SBOM blobs, the verified signature uses the identity
 observed at signing time:
@@ -153,8 +159,9 @@ cosign verify-blob \
 ```
 
 Audit result (2026-12-17): the v0.2.0-gtm SBOM blob signature verifies under
-the observed identity above. The OCI chart/image manifests returned `DENIED`
-without GHCR credentials, so they were not anonymously verified.
+the observed identity above. Private GHCR chart/image manifests returned
+`DENIED` without credentials, and unpublished/wrong names returned
+`MANIFEST_UNKNOWN` or `NAME_UNKNOWN`; they were not anonymously verified.
 
 ### DoD / Federal Compliance Status
 
