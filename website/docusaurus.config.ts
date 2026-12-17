@@ -25,6 +25,7 @@ const config: Config = {
   },
 
   plugins: [
+    '@docusaurus/theme-mermaid',
     [
       '@docusaurus/plugin-client-redirects',
       {
