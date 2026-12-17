@@ -1,8 +1,19 @@
+import Mermaid from '@theme/Mermaid';
+
 # ZTA core Distro Data Flow Diagrams
+
+This page walks through the seven main flows of the distribution. Use the flow
+index below to locate a diagram; each is followed by the identity, policy, or
+evidence details it depends on.
+
+**Flow index:** 1. Workload registration and identity · 2. mTLS handshake ·
+3. Admission control (Gatekeeper + Rego) · 4. Runtime authorization (Cedar ABAC) ·
+5. Policy evidence collection (OSCAL) · 6. Cross-cluster trust federation (SPIRE) ·
+7. CI/CD pipeline flow.
 
 ## 1. Workload Registration and Identity
 
-```mermaid
+<Mermaid value={`
 sequenceDiagram
     participant W as Workload
     participant SDS as SPIRE SDS
@@ -19,11 +30,11 @@ sequenceDiagram
     SDS->>W: Provide SVID + private key via socket
     W->>W: Use SVID for mTLS
 
-```text
+`} />
 
 ## 2. mTLS Handshake Between Workloads
 
-```mermaid
+<Mermaid value={`
 sequenceDiagram
     participant C as Client Workload
     participant CS as Cilium (Client)
@@ -39,11 +50,11 @@ sequenceDiagram
 
     note over CS,SS: mTLS with X.509-SVID<br/>SPIFFE identity verification<br/>WireGuard encryption (FIPS-approved)
 
-```text
+`} />
 
 ## 3. Admission Control Flow (Gatekeeper + Rego)
 
-```mermaid
+<Mermaid value={`
 flowchart TD
     A[User submits Pod spec] --> B[kube-apiserver]
     B --> C[Webhook: Gatekeeper]
@@ -58,11 +69,11 @@ flowchart TD
     style F fill:#ff9999,stroke:#333
     style G fill:#99ff99,stroke:#333
 
-```text
+`} />
 
 ## 4. Runtime Authorization Flow (Cedar ABAC)
 
-```mermaid
+<Mermaid value={`
 sequenceDiagram
     participant W1 as Workload A (SECRET)
     participant CS as Cedar Sidecar
@@ -80,11 +91,11 @@ sequenceDiagram
     end
     CS->>CS: Log authorization decision (allow/deny)
 
-```text
+`} />
 
 ## 5. Policy Evidence Collection Flow (OSCAL)
 
-```mermaid
+<Mermaid value={`
 flowchart LR
     GK[Gatekeeper Constraints] --> PEC[Policy Evidence Collector]
     CP[Cedar Policies] --> PEC
@@ -101,11 +112,11 @@ flowchart LR
     style OSCAL fill:#e1f5fe,stroke:#01579b
     style CTRL fill:#fff3e0,stroke:#e65100
 
-```text
+`} />
 
 ## 6. Cross-Cluster Trust Federation (SPIRE)
 
-```mermaid
+<Mermaid value={`
 flowchart TD
     subgraph NIPR[nipr.example.mil - CUI]
         SS1[SPIRE Server NIPR]
@@ -137,13 +148,13 @@ flowchart TD
     style SS1 fill:#e1f5fe,stroke:#01579b
     style SS2 fill:#e1f5fe,stroke:#01579b
 
-    note over W1,W2: Cross-classification requires CDS approval
+    `} />
 
-```text
+*Cross-classification between the NIPR and SIPR trust domains requires CDS approval.*
 
 ## 7. CI/CD Pipeline Flow
 
-```mermaid
+<Mermaid value={`
 flowchart TD
     A[Git Commit] --> B[GitHub Actions CI]
     B --> C[Lint: golangci-lint, hadolint, markdownlint]
@@ -164,4 +175,4 @@ flowchart TD
     style L fill:#fff3e0,stroke:#e65100
     style M fill:#e8f5e9,stroke:#1b5e20
 
-```text
+`} />
