@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version-file: go.mod
+          go-version-file: cli/ztactl/go.mod
       - name: Install skopeo
         run: sudo apt-get update && sudo apt-get install -y skopeo
       - name: Run airgap CLI e2e
