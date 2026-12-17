@@ -32,14 +32,18 @@ Include:
 -   Suggested fix (if any)
 -   Your contact information
 
-### Disclosure mechanism verification (2026-12-17)
+### Private vulnerability reporting status (verified 2026-12-17)
 
-The repository API did not expose a verifiable private-reporting/advisory
-configuration during this audit, and the published advisory list was empty. If
-the **Report a vulnerability** flow is unavailable, this is a **blocker**: enable
-and verify private vulnerability reporting / security advisories before relying
-on this policy. Do not use the superseded email addresses that appeared in
-earlier revisions of this document.
+Private vulnerability reporting is **enabled** for `ztacore/ztacore-distro`.
+The repository API returned `{"enabled": true}` on 2026-12-17, and the
+**Report a vulnerability** flow is served at the Security Advisories link
+above (GitHub requires sign-in to submit a report). Do not use the superseded
+email addresses that appeared in earlier revisions of this document.
+
+If GitHub reports the advisory flow as unavailable, open a minimal public
+issue asking a maintainer to restore private reporting **without disclosing
+vulnerability details**, or contact a maintainer through their GitHub profile
+listed in `MAINTAINERS.md`.
 
 ### Response Timeline (targets)
 
@@ -204,9 +208,9 @@ the observed identity above. Private GHCR chart/image manifests returned
 | Security Team | GitHub Security Advisories (private reporting) |
 | TSC Chair / Maintainer On-Call | See `MAINTAINERS.md`; use advisories for sensitive matters |
 
-No email address is published here because a verified security mailbox could not
-be confirmed during this audit. Use the advisory flow; if it is unavailable, treat
-it as a blocker and enable/verify private reporting.
+No security email address is published. Reports are handled through GitHub
+Security Advisories; private vulnerability reporting was enabled and verified
+against the repository API on 2026-12-17.
 
 ## Acknowledgments
 
