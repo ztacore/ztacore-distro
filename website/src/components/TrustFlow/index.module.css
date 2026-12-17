@@ -1,0 +1,32 @@
+.svg {
+  display: block;
+  width: 100%;
+  max-width: 840px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.node {
+  fill: var(--ifm-color-primary);
+}
+
+.nodeText {
+  fill: var(--ifm-color-background);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.arrow {
+  stroke: var(--ifm-color-emphasis-500);
+  stroke-width: 2;
+}
+
+.arrowHead {
+  fill: var(--ifm-color-emphasis-500);
+}
+
+.caption {
+  margin: 0.75rem 0 0;
+  color: var(--ifm-color-emphasis-700);
+  text-align: center;
+}

@@ -245,6 +245,42 @@
   background: rgba(255, 255, 255, 0.08);
 }
 
+.stackGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.stackCard {
+  height: 100%;
+  padding: 1.25rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 12px;
+  background: var(--ifm-background-color);
+}
+
+.stackCard :global(h3) {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.stackCard p {
+  margin: 0 0 0.6rem;
+  color: var(--ifm-color-emphasis-700);
+  line-height: 1.6;
+}
+
+.stackCard a {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+@media screen and (max-width: 996px) {
+  .stackGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media screen and (max-width: 996px) {
   .heroBanner {
     padding: 3rem 1rem;
