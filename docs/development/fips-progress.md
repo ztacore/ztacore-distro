@@ -14,6 +14,17 @@ outcome: An honest status of completed, in-progress, and blocked work
 
 This summary aligns the public documentation with the current FIPS readiness work. It records completed local readiness and evidence work, in-progress items, and blockers. It does not claim FIPS 140-3 certification, GA status, CAVP results, lab validation, or a complete-system FIPS claim.
 
+## Status by Workstream
+
+| Workstream | State | Evidence / boundary |
+| ---------- | ----- | ------------------- |
+| FIPS-enabled build path | Implemented; automated build/verification checks pass | `GOFIPS140=v1.26.0`, Go 1.26.12, Cedar `aws-lc-fips`, Dockerfiles/base checks. Not runtime/lab validation. |
+| Runtime validation | Partial / blocked (in progress) | Readiness checks and fake-kubectl smoke tests; live FIPS cluster/mTLS/TLS/operator gRPC not observed. |
+| CAVP | Planned / blocked | Input readiness checks only; no vetted vector set, `acvp` harness, or CAVP results. |
+| Lab engagement | Decision recorded (No-Go) | `fips-lab-engagement-decision.md`; no lab engaged, quoted, or contracted. |
+| GA release | Blocked | Requires FP-28/external approvals; no GA tag/release. |
+| Evidence/OSCAL | Implemented; automated structural checks pass | OSCAL/evidence tooling and report checks; not a certification or audit opinion. |
+
 ## Completed local readiness and evidence surfaces
 
 - Native Go FIPS build target and verification: `GOFIPS140=v1.26.0`, Go floor `1.26.12`.
@@ -24,7 +35,7 @@ This summary aligns the public documentation with the current FIPS readiness wor
 - CAVP input readiness checks.
 - Render-only deploy plan.
 - Evidence report, OSCAL evidence, and CRD-safe check-ID validation across all three OSCAL paths.
-- Customer evidence package inventory and manifest.
+- Evidence package inventory and manifest.
 - Documentation claim audit.
 - Policy-eval, STIG, mTLS, TLS, SPIRE, operator runtime, and ztactl runtime readiness checkers.
 - Lab engagement No-Go decision memo.
@@ -42,7 +53,7 @@ See also [FIPS certification readiness](fips-certification-readiness.md).
 - Policy evaluation.
 - STIG scan readiness.
 - OSCAL evidence.
-- Customer evidence package.
+- Evidence package.
 - Kind cluster and full-stack deploy readiness.
 
 ## Blocked

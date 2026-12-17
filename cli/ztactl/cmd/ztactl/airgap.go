@@ -99,8 +99,15 @@ func imageSource(img BundleImage) string {
 
 func imageTarget(img BundleImage, registry string) string {
 	parts := strings.Split(img.Repository, "/")
-	name := parts[len(parts)-1]
-	return strings.TrimRight(registry, "/") + "/" + name + ":" + img.Tag
+	// Preserve the repository path after the registry host. The Helm chart
+	// builds <registry>/<projectName>/<image>:tag (e.g.
+	// <registry>/ztacore/spire-server:tag), so flattening to the last path
+	// component would deploy from the wrong repository path.
+	path := parts
+	if len(parts) > 1 && (strings.Contains(parts[0], ".") || strings.Contains(parts[0], ":") || parts[0] == "localhost") {
+		path = parts[1:]
+	}
+	return strings.TrimRight(registry, "/") + "/" + strings.Join(path, "/") + ":" + img.Tag
 }
 
 func copyImage(ctx context.Context, src, dst string, insecure bool) (string, error) {

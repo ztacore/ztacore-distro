@@ -34,6 +34,23 @@ func TestVerifyBundleRequireDigest(t *testing.T) {
 	}
 }
 
+func TestImageTargetPreservesRepositoryPath(t *testing.T) {
+	tests := []struct {
+		repository string
+		registry   string
+		want       string
+	}{
+		{"ghcr.io/ztacore/spire-server", "localhost:5000", "localhost:5000/ztacore/spire-server:v0.2.0"},
+		{"localhost:5001/source/busybox", "localhost:5001/mirror", "localhost:5001/mirror/source/busybox:v0.2.0"},
+	}
+	for _, tt := range tests {
+		img := BundleImage{Repository: tt.repository, Tag: "v0.2.0"}
+		if got := imageTarget(img, tt.registry); got != tt.want {
+			t.Errorf("imageTarget(%q, %q) = %q, want %q", tt.repository, tt.registry, got, tt.want)
+		}
+	}
+}
+
 func TestAirgapStateResumeRoundTrip(t *testing.T) {
 	dir := t.TempDir()
 	statePath := filepath.Join(dir, "state.json")
@@ -41,7 +58,7 @@ func TestAirgapStateResumeRoundTrip(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	st.Items["ghcr.io/ztacore/ztactl:v0.2.0"] = airgapStatus{Status: "done", Target: "registry.local:5000/ztactl:v0.2.0"}
+	st.Items["ghcr.io/ztacore/ztactl:v0.2.0"] = airgapStatus{Status: "done", Target: "registry.local:5000/ztacore/ztactl:v0.2.0"}
 	if err = saveAirgapState(statePath, st); err != nil {
 		t.Fatal(err)
 	}
@@ -59,7 +76,7 @@ func TestImageSourceAndTarget(t *testing.T) {
 	if got := imageSource(img); got != "ghcr.io/ztacore/ztactl:v0.2.0" {
 		t.Fatalf("source: %s", got)
 	}
-	if got := imageTarget(img, "registry.local:5000"); got != "registry.local:5000/ztactl:v0.2.0" {
+	if got := imageTarget(img, "registry.local:5000"); got != "registry.local:5000/ztacore/ztactl:v0.2.0" {
 		t.Fatalf("target: %s", got)
 	}
 	img.Digest = "sha256:abc"
