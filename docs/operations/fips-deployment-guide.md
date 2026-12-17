@@ -1,4 +1,14 @@
+---
+audience: Operators building FIPS profiles
+scope: Build, deploy, and observe a FIPS profile
+outcome: A documented, verified FIPS deployment path without a certification claim
+---
+
 # FIPS 140-3 Deployment Guide
+
+**Before you start:** confirm the Go floor, pinned FIPS module, and tooling prerequisites.  
+**What you'll have:** a documented, verified path to build, deploy, and observe a FIPS profile.  
+**Where to go next:** follow the phase sections, then use the runtime validation and host configuration guides.
 
 ## Purpose and scope
 

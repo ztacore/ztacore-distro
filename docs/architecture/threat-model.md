@@ -1,4 +1,14 @@
+---
+audience: Security and compliance reviewers
+scope: STRIDE threats to the ZTA stack
+outcome: A shared view of assets, threats, and mitigations
+---
+
 # Threat Model - ZTA core Distro
+
+**Before you start:** review the STRIDE methodology and asset classifications.  
+**What you'll have:** a shared view of assets, threats, and mitigations for the ZTA stack.  
+**Where to go next:** use the threats and mitigations section to scope your own assessment.
 
 ## Methodology: STRIDE
 

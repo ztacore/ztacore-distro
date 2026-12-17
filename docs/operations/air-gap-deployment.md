@@ -1,4 +1,14 @@
+---
+audience: Operators deploying disconnected
+scope: Air-gap bundle, validation, and deployment
+outcome: A repeatable disconnected deployment runbook
+---
+
 # Air-Gap Deployment Runbook
+
+**Before you start:** confirm the air-gap bundle version and target cluster prerequisites.  
+**What you'll have:** a repeatable bundle, validate, pull, and deploy workflow for disconnected environments.  
+**Where to go next:** follow the runbook sections in order, then use the FIPS deployment guide for FIPS profiles.
 
 ## Purpose
 Deploy ZTA core Distro in air-gapped (no internet) environments including DoD IL4/IL5 classified networks.

@@ -1,4 +1,14 @@
+---
+audience: Compliance and FIPS readiness reviewers
+scope: FIPS readiness work and blockers
+outcome: An honest status of completed, in-progress, and blocked work
+---
+
 # FIPS Progress Summary
+
+**Before you start:** read the scope statement and the current blockers.  
+**What you'll have:** an honest status of completed, in-progress, and blocked FIPS readiness work, without a certification claim.  
+**Where to go next:** use the progress entries to plan the next validation or evidence step.
 
 ## Purpose
 
