@@ -31,7 +31,7 @@ function copyDir(src, dst) {
 function rewriteIntroLinks(body) {
   const repo = 'https://github.com/ztacore/ztacore-distro/blob/main';
   const replacements = [
-    ['](docs/architecture/)', '](architecture/data-flows.md)'],
+    ['](docs/architecture/)', '](architecture/data-flows.mdx)'],
     ['](docs/operations/)', '](operations/fips-deployment-guide.md)'],
     ['](docs/development/fips-build.md)', '](development/fips-build.md)'],
     ['](docs/development/fips-progress.md)', '](development/fips-progress.md)'],
@@ -73,14 +73,14 @@ body = rewriteIntroLinks(body);
 // Give the docs landing page an explicit entry point alongside the README content.
 const startHere = `## Where to start
 
-- **Evaluating the platform:** [Architecture and data flows](architecture/data-flows.md) · [Threat model](architecture/threat-model.md)
+- **Evaluating the platform:** [Architecture and data flows](architecture/data-flows.mdx) · [Threat model](architecture/threat-model.md)
 - **Running disconnected:** [Air-gap deployment](operations/air-gap-deployment.md)
 - **Meeting FIPS / IL4-IL5:** [FIPS status](development/fips-progress.md) · [FIPS deployment guide](operations/fips-deployment-guide.md)
 
 `;
 body = body.replace('## Overview', `${startHere}## Overview`);
 
-const intro = `---\nslug: /\ntitle: Introduction\nsidebar_position: 1\n---\n\n${body.trim()}\n`;
+const intro = `---\nslug: /\ntitle: Introduction\nsidebar_position: 1\naudience: Evaluators and operators\nscope: Whole distribution\noutcome: A map of the platform before you deploy\n---\n\n${body.trim()}\n`;
 fs.writeFileSync(path.join(dstDocs, 'intro.md'), intro);
 
 console.log('synced docs -> website/docs');

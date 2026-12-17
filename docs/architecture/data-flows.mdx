@@ -1,3 +1,9 @@
+---
+audience: Evaluators and operators
+scope: Seven core data flows
+outcome: A map of how identity, policy, and evidence connect
+---
+
 import Mermaid from '@theme/Mermaid';
 
 # ZTA core Distro Data Flow Diagrams
@@ -10,6 +16,10 @@ evidence details it depends on.
 3. Admission control (Gatekeeper + Rego) · 4. Runtime authorization (Cedar ABAC) ·
 5. Policy evidence collection (OSCAL) · 6. Cross-cluster trust federation (SPIRE) ·
 7. CI/CD pipeline flow.
+
+**Before you start:** skim the flow index and confirm the seven flows match your environment.  
+**What you'll have:** a map of how workload identity, mTLS, admission, authorization, evidence, federation, and CI/CD connect.  
+**Where to go next:** start with the flow that matches your question, then follow the linked architecture and operations pages.
 
 ## 1. Workload Registration and Identity
 
