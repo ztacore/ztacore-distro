@@ -44,7 +44,7 @@ scannable. The broken data-flows page should render its diagrams.
 
 ## Constraints
 
-- Docusaurus 3.7, React 18, TypeScript, CSS modules. Docs are synced from
+- Docusaurus 3.10.2 installed (package.json allows ^3.7.0), React 18, TypeScript, CSS modules. Docs are synced from
   `../docs` by `website/scripts/sync-docs.mjs` (excludes `plans`, `examples`,
   `superpowers`); `onBrokenLinks`/`onBrokenMarkdownLinks` are strict and the
   build must pass.
@@ -54,8 +54,9 @@ scannable. The broken data-flows page should render its diagrams.
 - Brand: existing logo/favicon/social card; primary blue with navy/teal accents.
 - Performance: no heavy new client runtime; the Mermaid plugin is the main
   addition and should load/render only where used.
-- Canonical content lives in `../docs`; `website/docs` is generated. Design and
-  content edits go in `../docs` and are synced before building.
+- Canonical content lives in `../docs`; `website/docs` is generated and
+  untracked, and `npm run build`/CI syncs it. Design and content edits go in
+  `../docs` and are synced before building.
 
 ## Approaches considered
 
@@ -86,7 +87,9 @@ Selected **#2 with #1's doc discipline**: the gap is routing/intent, not styling
   responsive SVG/CSS, no heavy chart library, with accessible text/labels.
 - Keep the demo and final CTA; reorder paths before the deep demo; add a short
   “what’s included / posture” strip that is honest and makes no unsupported
-  claims.
+  claims. The six existing capability cards become a compact “What’s in the
+  stack” strip below the three paths; the old “Start by path” section folds
+  into the three reader-path cards.
 - Responsive: stack cards, wrap buttons, scale the diagram; existing reduced
   motion/focus behavior preserved.
 
@@ -103,16 +106,18 @@ Sketch:
 
 ### Doc pages
 
-- Consistent pattern via a theme-level DocItem/Layout enhancement or MDX
-  components: optional frontmatter-driven audience/scope/outcome banner;
+- Consistent pattern via a minimal, non-forking swizzle/wrapper of
+  `DocItem/Layout` (or an equivalent wrapper) for the frontmatter banner; keep
+  the default TOC/breadcrumbs and page shell.
   “What you’ll have / Before you start”; numbered steps with verification;
   “Where to go next”; keep the default TOC/breadcrumbs.
 - Standardize frontmatter on key/linked pages first (title, description,
   audience, scope, status), then a second pass if approved; use MDX components
   for callouts/steps. Do not edit all 48 pages in the first pass.
 - `data-flows.md`: replace stray ```text closers with proper ```; add
-  `@docusaurus/theme-mermaid` and the plugin; verify all six diagrams render;
-  add a short “how to read this page” intro and a diagram index.
+  `@docusaurus/theme-mermaid@3.10.2` (verified compatible with the installed
+  Docusaurus 3.10.2) and the plugin; verify all six diagrams render; add a
+  short “how to read this page” intro and a diagram index.
 
 ### Visual system
 
