@@ -1,4 +1,5 @@
 :root {
+  /* Brand palette */
   --ifm-color-primary: #1f6feb;
   --ifm-color-primary-dark: #1b62d3;
   --ifm-color-primary-darker: #195dc8;
@@ -7,7 +8,54 @@
   --ifm-color-primary-lighter: #4286ec;
   --ifm-color-primary-lightest: #669ef0;
   --ifm-code-font-size: 95%;
+
+  /* Design tokens: spacing */
+  --zt-space-1: 0.25rem;
+  --zt-space-2: 0.5rem;
+  --zt-space-3: 0.75rem;
+  --zt-space-4: 1rem;
+  --zt-space-5: 1.5rem;
+  --zt-space-6: 2rem;
+  --zt-space-7: 3rem;
+
+  /* Design tokens: radii, borders, elevation */
+  --zt-radius-sm: 6px;
+  --zt-radius-md: 10px;
+  --zt-radius-lg: 14px;
+  --zt-border-width: 1px;
+  --zt-shadow-sm: 0 1px 2px rgb(15 43 70 / 0.06);
+  --zt-shadow-md: 0 6px 20px rgb(15 43 70 / 0.1);
+
+  /* Design tokens: brand accents */
+  --zt-navy: #0f2b46;
+  --zt-teal: #0f766e;
+
+  /* Design tokens: type scale */
+  --zt-type-2xs: 0.6875rem;
+  --zt-type-xs: 0.75rem;
+  --zt-type-sm: 0.875rem;
+  --zt-type-base: 1rem;
+  --zt-type-lg: 1.125rem;
+  --zt-type-xl: 1.375rem;
+  --zt-type-2xl: 1.75rem;
+  --zt-type-3xl: 2.25rem;
+
+  /* Design tokens: surfaces, text, focus */
+  --zt-surface: var(--ifm-background-color);
+  --zt-surface-muted: var(--ifm-background-surface-color);
+  --zt-border: var(--ifm-color-emphasis-200);
+  --zt-text: var(--ifm-font-color-base);
+  --zt-text-muted: var(--ifm-color-emphasis-700);
+  --zt-accent: var(--ifm-color-primary);
+  --zt-focus-ring: var(--ifm-color-primary);
+
+  /* Doc heading scale */
+  --ifm-h1-font-size: var(--zt-type-3xl);
+  --ifm-h2-font-size: var(--zt-type-2xl);
+  --ifm-h3-font-size: var(--zt-type-xl);
+  --ifm-h4-font-size: var(--zt-type-lg);
 }
+
 [data-theme='dark'] {
   --ifm-color-primary: #58a6ff;
   --ifm-color-primary-dark: #3692ff;
@@ -16,12 +64,99 @@
   --ifm-color-primary-light: #7abaff;
   --ifm-color-primary-lighter: #8bc4ff;
   --ifm-color-primary-lightest: #bee0ff;
+
+  --zt-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --zt-shadow-md: 0 6px 20px rgb(0 0 0 / 0.45);
+  --zt-navy: #0b1a2b;
+  --zt-teal: #2dd4bf;
+
+  --zt-surface: var(--ifm-background-color);
+  --zt-surface-muted: var(--ifm-background-surface-color);
+  --zt-border: var(--ifm-color-emphasis-200);
+  --zt-text: var(--ifm-font-color-base);
+  --zt-text-muted: var(--ifm-color-emphasis-700);
+  --zt-accent: var(--ifm-color-primary);
+  --zt-focus-ring: var(--ifm-color-primary);
 }
 
-:where(a, button):focus-visible {
-  outline: 3px solid var(--ifm-color-primary);
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  line-height: 1.6;
+}
+
+.markdown > p,
+.markdown > ul li,
+.markdown > ol li {
+  line-height: 1.7;
+}
+
+.markdown blockquote {
+  margin: var(--zt-space-5) 0;
+  padding: var(--zt-space-3) var(--zt-space-4);
+  border-left: 4px solid var(--zt-accent);
+  border-radius: 0 var(--zt-radius-md) var(--zt-radius-md) 0;
+  background: var(--zt-surface-muted);
+  color: var(--zt-text);
+}
+
+.theme-admonition,
+.admonition {
+  border-radius: var(--zt-radius-md);
+}
+
+pre[class*='language-'],
+code[class*='language-'] {
+  border-radius: var(--zt-radius-md);
+}
+
+pre[class*='language-'] {
+  border: var(--zt-border-width) solid var(--zt-border);
+  background: var(--ifm-code-background);
+}
+
+/* The light Prism theme's function color is just under 4.5:1 on the code
+   background; darken it without changing the rest of the palette. */
+pre[class*='language-'] .token.function {
+  color: #b52739 !important;
+}
+
+/* Comment tokens in the light Prism theme are too light on the code background. */
+pre[class*='language-'] .token.comment,
+pre[class*='language-'] .token.prolog,
+pre[class*='language-'] .token.doctype,
+pre[class*='language-'] .token.cdata {
+  color: #5f6256 !important;
+}
+
+[data-theme='dark'] pre[class*='language-'] {
+  border-color: var(--ifm-color-emphasis-200);
+}
+
+:where(a, button, summary, [tabindex]:not([tabindex='-1']), input, select, textarea):focus-visible {
+  outline: 3px solid #fff;
   outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.75) !important;
   border-radius: 4px;
+}
+
+/* Docusaurus ships an important shadow on the skip link; keep the focus ring visible. */
+a[href^='#__docusaurus_skipToContent']:focus-visible {
+  outline: 3px solid currentColor !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.75) !important;
+}
+
+@media screen and (max-width: 996px) {
+  :root {
+    --ifm-h1-font-size: 1.9rem;
+    --ifm-h2-font-size: 1.55rem;
+    --ifm-h3-font-size: 1.22rem;
+    --ifm-h4-font-size: 1.0625rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
