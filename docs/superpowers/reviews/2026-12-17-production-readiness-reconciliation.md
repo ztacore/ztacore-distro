@@ -1,8 +1,8 @@
 # Production Readiness — Issue Reconciliation Report
 
-**Date:** 2026-12-17  
-**Repository:** ztacore/ztacore-distro  
-**Base:** `main` @ `1df4cc8`  
+**Date:** 2026-12-17
+**Repository:** ztacore/ztacore-distro
+**Base:** `main` @ `1df4cc8`
 **Scope:** All 43 open issues, with priority on FIPS (#36, #37, #41, #42, #50), Iron Bank (#7, #9, #10, #12, #27), Air-Gap (#94, #98, #99, #100, #104), and CNCF (#62, #63, #67, #68, #74).
 
 ## Method
