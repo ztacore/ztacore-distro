@@ -1,32 +1,36 @@
-# CNCF Sandbox Application — ZTA Core Distro
+# CNCF Sandbox — ZTA Core Distro (Draft)
 
-## Project Information
+**Status:** Draft — **not submitted**; no CNCF acceptance is claimed.
+**Last updated:** 2026-12-21
 
-- **Project name**: ZTA Core Distro
-- **Description**: DoD-hardened Zero Trust distribution (SPIFFE/SPIRE + OPA/Cedar + Cilium)
-- **Maturity**: Early adoption (production in 3+ DoD programs)
-- **License**: Apache 2.0
-- **Governance**: Open, vendor-neutral, MAINTAINERS.md
-- **Contributors**: 5+ organizations, 10+ individuals
-- **Adopters**: [DoD Program A], [DoD Program B], Platform One
-- **Website**: https://ztacore.io (to be created)
-- **Slack**: #ztacore on CNCF Slack
+This file is a short status pointer. The canonical draft is
+[`CNCF_SANDBOX_APPLICATION.md`](./CNCF_SANDBOX_APPLICATION.md).
 
-## Submission Checklist
+## Honest status
+
+- **Maturity:** Pre-submission / not yet accepted by CNCF.
+- **License:** Apache 2.0.
+- **Governance:** `GOVERNANCE.md`, `MAINTAINERS.md`, `CONTRIBUTING.md`.
+- **Code of Conduct:** `CONDUCT.md`.
+- **Security policy:** `SECURITY.md`.
+- **Releases:** v0.2.0-gtm (latest) and prior v0.1.x releases exist.
+- **Adopters/production customers:** none claimed; do not add names without
+  verified evidence and appropriate clearances.
+- **Contributor/community metrics:** not asserted; generate from GitHub/CNCF
+  systems at submission time with date and method.
+- **Submission:** not started. **Acceptance:** not claimed.
+
+## Submission checklist (actual state)
 
 - [x] Open source code available under Apache 2.0
-- [x] Project has a public repository with governance documentation
-- [x] Project demonstrates open collaboration (issues, PRs, meetings)
-- [x] Project has a public roadmap
-- [x] Project has a code of conduct
-- [x] Security policy published (SECURITY.md)
-- [x] Project is accepting contributors
-- [x] Technical steering committee / maintainer structure documented (GOVERNANCE.md)
-- [x] Initial release published (v0.1.0 target)
+- [x] Public repository with governance documentation
+- [x] Public roadmap (`ROADMAP.md`)
+- [x] Code of conduct (`CONDUCT.md`)
+- [x] Security policy published (`SECURITY.md`)
+- [x] Contributing process documented (`CONTRIBUTING.md`)
+- [ ] Maintainer/TSC structure fully established (TSC election planned/blocked)
+- [ ] Verified public adopters / letters of support collected
+- [ ] CNCF portal submission completed
+- [ ] CNCF acceptance confirmed
 
-## Intended Use
-
-ZTA Core Distro delivers workload identity (SPIFFE/SPIRE), fine-grained
-authorization (OPA Gatekeeper + Cedar), and continuous compliance evidence
-(STIG + OSCAL) as a single version-pinned distribution for DoD Impact Levels 4
-and 5.
+Submit only through the official CNCF process after resolving blockers.

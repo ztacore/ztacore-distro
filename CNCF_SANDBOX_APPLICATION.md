@@ -1,7 +1,8 @@
 # CNCF Sandbox Application — ZTA Core Distro (Draft)
 
 **Status:** Draft — **not submitted**; no CNCF acceptance is claimed.
-**Last updated:** 2026-12-17
+**Last updated:** 2026-12-21
+**Submission-readiness review:** 2026-12-21 — blockers recorded below (no verified public adopters/letters of support, no TOC champions/TSC election, no portal submission).
 
 This document is a preparation draft. It does not assert CNCF acceptance,
 production customers, formal approvals, or metrics that have not been verified.
