@@ -1,0 +1,59 @@
+name: Iron Bank Sync
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to sync (e.g. v0.2.0-gtm)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    name: Notify Iron Bank
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+      IB_WEBHOOK_URL: ${{ secrets.IB_WEBHOOK_URL }}
+      IB_WEBHOOK_TOKEN: ${{ secrets.IB_WEBHOOK_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.work
+
+      - name: Build Iron Bank package
+        run: |
+          make build
+          bash scripts/ib-package.sh "${TAG}"
+
+      - name: Upload IB package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ib-submission-${{ env.TAG }}
+          path: dist/ironbank/
+
+      - name: Trigger Iron Bank sync webhook
+        if: ${{ env.IB_WEBHOOK_URL != '' }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body -sS -X POST "$IB_WEBHOOK_URL" \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer ${IB_WEBHOOK_TOKEN}" \
+            -d "{\"tag\":\"${TAG}\",\"repository\":\"${GITHUB_REPOSITORY}\",\"sha\":\"${GITHUB_SHA}\"}"
+
+      - name: Skip webhook (no secret configured)
+        if: ${{ env.IB_WEBHOOK_URL == '' }}
+        run: echo "IB_WEBHOOK_URL not configured; package artifact was built for manual sync."
