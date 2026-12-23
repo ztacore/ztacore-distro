@@ -3,7 +3,7 @@
 
 # ZTA Core Distro
 
-**Production-hardened Zero Trust distribution for DoD IL4/IL5 — workload identity, microsegmentation, policy
+**Production-hardened Zero Trust distribution for DoD IL4/IL5: workload identity, microsegmentation, policy
 enforcement, and compliance evidence in one version-pinned stack.**
 
 [![License](https://img.shields.io/badge/License-Apache--2.0-22c55e.svg)](LICENSE)
@@ -22,32 +22,32 @@ enforcement, and compliance evidence in one version-pinned stack.**
 
 ZTA Core Distro packages the core building blocks of a Zero Trust architecture into an opinionated, auditable baseline:
 
--   **Identity:** SPIFFE/SPIRE workload identity and mTLS foundations
--   **Microsegmentation:** Cilium network policy and eBPF-based enforcement
--   **Admission control:** OPA Gatekeeper (Rego) policies
--   **Runtime authorization:** Cedar-based ABAC evaluation
--   **Evidence:** OSCAL/NIST 800-53 mapping artifacts and compliance scan outputs
+•   **Identity:** SPIFFE/SPIRE workload identity and mTLS foundations
+•   **Microsegmentation:** Cilium network policy and eBPF-based enforcement
+•   **Admission control:** OPA Gatekeeper (Rego) policies
+•   **Runtime authorization:** Cedar-based ABAC evaluation
+•   **Evidence:** OSCAL/NIST 800-53 mapping artifacts and compliance scan outputs
 
 The goal is to reduce bespoke integration work by shipping policy, deployment overlays, operators, and evidence
 tooling together.
 
 ## Status and Claims
 
--   Current release: `v0.2.0-gtm` (2026-12-11).
--   FIPS 140-3 validation, CAVP/lab results, CNCF Sandbox acceptance, FedRAMP
+•   Current release: `v0.2.0-gtm` (2026-12-11).
+•   FIPS 140-3 validation, CAVP/lab results, CNCF Sandbox acceptance, FedRAMP
   authorization, Iron Bank approval, and production-customer status are **not**
   claimed. A FIPS-enabled build is not FIPS 140-3 validation.
--   See `docs/development/fips-progress.md`, `ROADMAP.md`, `SECURITY.md`, and
+•   See `docs/development/fips-progress.md`, `ROADMAP.md`, `SECURITY.md`, and
   `CNCF_SANDBOX_APPLICATION.md` for evidence and boundaries.
 
 ## Quick Start
 
 ### Prerequisites
 
--   Docker
--   `kubectl`
--   Helm
--   kind
+•   Docker
+•   `kubectl`
+•   Helm
+•   kind
 
 ### Run the local demo
 
@@ -96,10 +96,10 @@ Deployment overlays live under `gitops/overlays/` (e.g. `dev`, `prod`, `bigbang`
 
 ZTA Core includes in-repo compliance artifacts and tooling:
 
--   NIST 800-53 Rev 5 control mappings: `compliance/oscal/control-mappings/`
--   OSCAL component/POA&M templates: `compliance/oscal/`
--   STIG/scan helpers: `compliance/stig/`, `make scan`
--   Evidence generation: `ztactl evidence` and `scripts/fips-*.py` / `scripts/fips-*.sh`
+•   NIST 800-53 Rev 5 control mappings: `compliance/oscal/control-mappings/`
+•   OSCAL component/POA&M templates: `compliance/oscal/`
+•   STIG/scan helpers: `compliance/stig/`, `make scan`
+•   Evidence generation: `ztactl evidence` and `scripts/fips-*.py` / `scripts/fips-*.sh`
 
 FIPS hardening artifacts (GOFIPS140 build path, FIPS overlay, readiness/evidence scripts) are included; see the
 FIPS docs below for current status and validation steps.
@@ -136,16 +136,16 @@ See `make help` for the full target list.
 
 ## Documentation
 
--   [Architecture](docs/architecture/) — decisions, data flows, threat model
--   [Operations](docs/operations/) — runbooks and troubleshooting
--   [FIPS build (dev)](docs/development/fips-build.md) — FIPS build/verify workflow
--   [FIPS progress](docs/development/fips-progress.md) — current readiness status
--   [FIPS deployment guide](docs/operations/fips-deployment-guide.md) — deployment/validation guidance
--   [Air-gap deployment](docs/operations/air-gap-deployment.md) — disconnected deployment runbook
--   [CNCF Sandbox application](CNCF_SANDBOX_APPLICATION.md) — sandbox application draft
--   [Contributing](CONTRIBUTING.md) — contribution workflow
--   [Security policy](SECURITY.md) — vulnerability reporting
--   [Governance](GOVERNANCE.md) — project governance
+•   [Architecture](docs/architecture/): decisions, data flows, threat model
+•   [Operations](docs/operations/): runbooks and troubleshooting
+•   [FIPS build (dev)](docs/development/fips-build.md): FIPS build/verify workflow
+•   [FIPS progress](docs/development/fips-progress.md): current readiness status
+•   [FIPS deployment guide](docs/operations/fips-deployment-guide.md): deployment/validation guidance
+•   [Air-gap deployment](docs/operations/air-gap-deployment.md): disconnected deployment runbook
+•   [CNCF Sandbox application](CNCF_SANDBOX_APPLICATION.md): sandbox application draft
+•   [Contributing](CONTRIBUTING.md): contribution workflow
+•   [Security policy](SECURITY.md): vulnerability reporting
+•   [Governance](GOVERNANCE.md): project governance
 
 ## License
 
