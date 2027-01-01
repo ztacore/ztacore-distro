@@ -71,9 +71,6 @@ function HomepageHeader() {
           <Link className="button button--primary button--lg" to="/docs">
             Start by path
           </Link>
-          <Link className="button button--secondary button--lg" to="/docs">
-            Read the docs
-          </Link>
           <Link
             className={clsx(
               'button button--outline button--lg',
