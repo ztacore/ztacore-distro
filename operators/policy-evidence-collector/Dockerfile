@@ -23,7 +23,7 @@ COPY . .
 RUN CGO_ENABLED=0 GOARCH=${TARGETARCH} go build -ldflags="-s -w" -o manager ./cmd/manager
 
 # FIPS 140-3: crypto comes from the Go module linked at build time; base is UBI 9, pinned by digest.
-FROM registry.access.redhat.com/ubi9/ubi-micro:latest@sha256:9a20f9b755ac6d976f5259bc482b244d61afc340fd3b435f4465d5b4c7ba6d50
+FROM registry.access.redhat.com/ubi9/ubi-micro:latest@sha256:1e9b608b3cc00106edbb51b396c9cc4abd7f390b1bec3dbff769afd14ec12d03
 
 WORKDIR /tmp
 

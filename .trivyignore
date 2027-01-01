@@ -1,10 +1,9 @@
-# Base-image (UBI 9 micro) CVEs with no available fix as of this digest.
-# Tracked for remediation when Red Hat publishes patched UBI 9 micro images.
-CVE-2026-56391
-CVE-2026-115819
-CVE-2026-121757
-CVE-2026-121758
-CVE-2026-125709
+# Base-image CVEs were re-pinned on 2027-01-01 to UBI 9 micro digest
+# sha256:1e9b608b3cc00106edbb51b396c9cc4abd7f390b1bec3dbff769afd14ec12d03.
+# That digest fixes CVE-2026-146838 (glibc buffer overflow) and the five
+# previously ignored base-image CVEs (CVE-2026-56391, -115819, -121757,
+# -121758, -125709). If a future digest introduces an unfixed base CVE,
+# add it here with the same justification pattern.
 
 # Docs-site (website/) transitive dev-dependency CVEs. These are build-time
 # only (cheerio/parse5 for blog rendering; renderkid for webpack-dev-server
