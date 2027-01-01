@@ -5,3 +5,18 @@ CVE-2026-115819
 CVE-2026-121757
 CVE-2026-121758
 CVE-2026-125709
+
+# Docs-site (website/) transitive dev-dependency CVEs. These are build-time
+# only (cheerio/parse5 for blog rendering; renderkid for webpack-dev-server
+# error output) and are not shipped in the static site. Upstream fixes exist
+# (parse5 8.1.1, domutils 4.1.0) but are not reachable without major-version
+# upgrades: Docusaurus 3.10.2 is latest and pins cheerio 1.0.0-rc.12 (and
+# cheerio 1.2.0 still resolves parse5 7.x / domutils 3.x). Follow-up: bump
+# Docusaurus/cheerio when a release resolves parse5 8 / domutils 4.
+CVE-2026-133245
+CVE-2026-145158
+CVE-2026-145164
+CVE-2026-145165
+CVE-2026-145166
+CVE-2026-145167
+CVE-2026-145168
